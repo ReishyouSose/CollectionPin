@@ -51,7 +51,7 @@ namespace CollectionPin.Scripts.MonoBehaviours
                 case "qst":
                     ValidType = DataValidType.QuestState;
                     Key = info[1];
-                    ID = info[2];
+                    ID = info.Length > 2 ? info[2] : "2";
                     break;
                 default:
                     switch (Pin)
@@ -210,7 +210,11 @@ namespace CollectionPin.Scripts.MonoBehaviours
                     Debug.Log("Compare char valid failed");
                     break;
                 case "qst":
-                    if (!int.TryParse(infos[2], out value))
+                    if (infos.Length < 3)
+                    {
+                        value = 0;
+                    }
+                    else if (!int.TryParse(infos[2], out value))
                     {
                         Debug.Log("Quest state parse failed");
                         break;
