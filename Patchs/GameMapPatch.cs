@@ -28,7 +28,6 @@ namespace CollectionPin.Patchs
             if (__result)
             {
                 var zone = __instance.GetCurrentMapZone();
-                Debug.Log((zone, manager.zoneToMap[zone]));
                 manager.CheckPinActive(zone);
             }
         }
@@ -38,19 +37,6 @@ namespace CollectionPin.Patchs
         private static void WorldMap()
         {
             manager.CheckPinActive(MapZone.NONE);
-        }
-
-        [HarmonyPatch(nameof(GameMap.Update))]
-        [HarmonyPostfix]
-        private static void Update(GameMap __instance)
-        {
-            if (!ModConfig.Ins.DebugMode.Value)
-                return;
-            if (Input.GetKey(KeyCode.LeftControl) && Input.GetKeyDown(KeyCode.P))
-            {
-                var data = PlayerData.instance.QuestCompletionData.GetData("Destroy Thread Cores");
-                Debug.Log($"cpl{data.IsCompleted} amt{data.CompletedCount} ever{data.WasEverCompleted}");
-            }
         }
     }
 }

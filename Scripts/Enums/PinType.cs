@@ -9,40 +9,38 @@
         ToolKit,
         ToolPouch,
         PaleOil,
+        WebShot,// 丝弹
+
+        Unknown = 9,
+        Container,//容器
         Map,
-        MossBerry = 9,
+        NewIsland,//新航线点位
+        NormalRod,
+        LavaRod,
+        PlasmifiedRod,
+        Sea,//需要出海的收集统一放这
+
+        RedTool = 18,
+        BlueTool,//19
+        YellowTool,//20
+        WhiteTool,//21 法术
+        Ability,//22 能力
+        SilkHeart,//23 丝之心
+
+        MossBerry = 27,
         PollipHeart,//花芯
         PlasmifiedBlood,//蓝血
-        CogHeartPart,//机心部件
+        Rock,//爆裂燧甲虫
+        Bait,//斯奎布拟饵,
+        Egg,//格罗尔蛋,
+        Fish,//钓鱼 存档中是Reelbug开头的
+
+        CogHeartPart = 36,//机心部件
         CogHeart,
         TwistedBud,//畸芽
         SteelSpines,//钢棘
-        ContainerPin,
-        Container,
-        RedTool,
-        BlueTool,
-        YellowTool,
-        WhiteTool,//法术
-        Ability,//能力
-        SilkHeart,//丝之心
-        WebShot,//丝弹
-        BoneScroll = 27,//骨卷轴
-        WeaverEffigy,//编织者雕像
-        ChoralCommandment,//圣咏戒律
-        RuneHarp,//符文竖琴
-        Cylinder,//音筒
-        ArcanaEgg,//神秘蛋
-        PlasmiumGland = 35,//生质液腺
-        SimpleKey = 36,
-        SlabA,//怠惰
-        SlabB,//异端
-        SlabC,//叛教
-        Ward,//白愈
-        Doctor,//散茧魂渊钥匙
-        Architect,//建筑师
-        Materium,//物质库
-        Farsight,//遥观仪
-        MossSoup,//苔藓浓汤
+
+        MossSoup = 45,//苔藓浓汤
         HoneyDew,//陈年蜜露
         Maggot,//蛆
         Fruit,//硬壳果
@@ -50,7 +48,34 @@
         SoulBug,//追寻者
         SoulHermit,//隐士
         SoulChurch,//教堂
-        HunterV2 = 54,
+
+        BoneScroll = 54,//骨卷轴
+        WeaverEffigy,//编织者雕像
+        ChoralCommandment,//圣咏戒律
+        RuneHarp,//符文竖琴
+        Cylinder,//音筒
+        ArcanaEgg,//神秘蛋
+
+        SlabA = 63,//怠惰
+        SlabB,//异端
+        SlabC,//叛教
+        Ward,//白愈
+        Doctor,//散茧魂渊钥匙
+        Architect,//建筑师
+        Searcher,//研究者钥匙
+        Brig,
+        Bedroom,
+
+        SimpleKey = 72,
+        PlasmiumGland,//生质液腺
+        Materium,//物质库
+        Farsight,//遥观仪
+        Shell,//潜艇贝壳挂坠
+        Banner,//钟居旗帜
+        LavaLure,//熔岩饵
+        LocketLure,//蓝血饵
+
+        HunterV2 = 81,
         HunterV3,
         Reaper,//收割
         Wanderer,//漫游
@@ -58,5 +83,6 @@
         Witch,//巫妪
         ToolMaster,//建筑师
         Spell,//萨满
+        Seafarer,//远航者
     }
 }

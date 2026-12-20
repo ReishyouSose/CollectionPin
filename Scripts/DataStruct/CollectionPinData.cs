@@ -7,12 +7,27 @@ namespace CollectionPin.Scripts.DataStruct
     public class CollectionPinData
     {
         [JsonProperty("Type")]
-        public int PinType { get; set; }
+        [JsonConverter(typeof(PinTypeRef.Converter))]
+        public PinTypeRef PinType { get; set; } = new PinTypeRef();
         public float X { get; set; }
         public float Y { get; set; }
         public int Ability { get; set; }
         public string GetBool { get; set; } = string.Empty;
+
+        /// <summary>额外条件，如 "zone|Bay_Island_Twins"；null 时不写进 JSON</summary>
+        [JsonProperty("Extra", NullValueHandling = NullValueHandling.Ignore)]
         public string? Extra { get; set; }
+
+        /// <summary>
+        /// 图标覆盖：
+        /// 数字 = 图集格号（Type=Red/Blue/Yellow/WhiteTool 且开启 Explicit.Tool 时索引 Tool.png，
+        /// Type=Fish 且开启 Explicit.Fish 时索引 Fish.png，其余索引 Pin.png）；
+        /// 字符串 = 另一个 PinType 的名字（如 "Fish"、"NewIsland"），取那个类型的编号当格号。
+        /// null/缺省/解析不出来/越界 = 不覆盖，用 Type 的默认图标。
+        /// </summary>
+        [JsonProperty("Icon", NullValueHandling = NullValueHandling.Ignore)]
+        [JsonConverter(typeof(PinTypeRef.Converter))]
+        public PinTypeRef? Icon { get; set; }
 
         [JsonIgnore]
         public int Index { get; set; }

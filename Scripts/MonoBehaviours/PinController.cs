@@ -1,13 +1,13 @@
 ﻿using CollectionPin.Scripts.Enums;
 using System;
 using UnityEngine;
-using static CollectionPin.CollectionPinController;
 
 namespace CollectionPin.Scripts.MonoBehaviours
 {
     public abstract class PinController : MonoBehaviour
     {
         public PinType Pin { get; protected set; }
+        public int? Icon { get; protected set; }
         public string GetBool { get; protected set; } = string.Empty;
         public string Key { get; set; } = string.Empty;
         public string ID { get; set; } = string.Empty;
@@ -15,12 +15,32 @@ namespace CollectionPin.Scripts.MonoBehaviours
         public DataValidType ValidType { get; protected set; }
         /// <summary>检测额外条件失败时不允许显示</summary>
         public Func<PlayerData, bool>? ExtraCondition;
+        /// <summary>zone 点位所属的岛名；为空表示这条点不限制在哪座岛显示</summary>
+        public string? PinIsland { get; protected set; }
+
+        /// <summary>
+        /// 游戏此刻显示哪张地图，就只显示属于那张图的点。
+        /// 游戏用 IsOnIslandMap 二分：在岛上只开当前岛的地图块，岛外关掉所有岛屿块。
+        /// </summary>
+        protected bool IsOnDisplayedIsland()
+        {
+            var manager = CollectionPinManager.Ins;
+            if (manager == null)
+                return true;
+
+            string island = manager.CurrentIsland;
+            if (string.IsNullOrEmpty(PinIsland))
+                return island.Length == 0;  // 没有岛屿归属的点，只在岛外显示
+
+            // 有岛屿归属的点：只有当游戏正显示这座岛的图时才显示
+            return island.Length > 0
+                && string.Equals(PinIsland.Trim(), island.Trim(), StringComparison.OrdinalIgnoreCase);
+        }
+
         public abstract void CheckActive(string currectMap);
+
         public void AnalysisData()
         {
-            if (Pin == PinType.Container)
-                return;
-
             if (string.IsNullOrEmpty(GetBool))
             {
                 Debug.Log("Empty Getbool");
@@ -29,6 +49,7 @@ namespace CollectionPin.Scripts.MonoBehaviours
 
             string[] info = GetBool.Split('|');
             Key = info[0];
+
             switch (Key)
             {
                 case "pdb":
@@ -82,12 +103,18 @@ namespace CollectionPin.Scripts.MonoBehaviours
                         case PinType.Witch:
                         case PinType.ToolMaster:
                         case PinType.Spell:
+                        case PinType.Seafarer:
                             ValidType = DataValidType.Crest;
                             return;
                         case PinType.SilkHeart:
                             ValidType = DataValidType.SceneVisited;
                             return;
-                        case PinType.ContainerPin:
+                        case PinType.Fish:
+                            // 渔获图鉴：GetBool 直接就是 Fish 资源名（如 "Fish Blue Jelly"），不需要前缀
+                            ValidType = DataValidType.Fish;
+                            ID = info[0];
+                            return;
+                        case PinType.Container:
                             ValidType = DataValidType.Container;
                             if (info.Length > 1)
                                 ID = info[1];
@@ -177,25 +204,47 @@ namespace CollectionPin.Scripts.MonoBehaviours
                             return true;
                     }
                 case DataValidType.Container:
-                    return GetComponent<PinContainer>().IsAllCollected();
+                    return TryGetComponent<PinContainer>(out var container) && !container.HasVisiblePins();
+                case DataValidType.Fish:
+                    // 钓到过 = 背包里还有，或已提交到渔获板（提交会把鱼取走，Amount 归零）
+                    return pd.Collectables.GetData(ID).Amount > 0 || pd.ReelbugsDeposited.GetData(ID).IsDeposited;
             }
             return false;
         }
+
         public Func<PlayerData, bool>? AnalysisExtra(string? Extra)
         {
             if (Extra == null)
                 return null;
             string[] infos = Extra.Split('|');
+            switch (infos[0])
+            {
+                case "meetAntMerchant":
+                    return new Func<PlayerData, bool>(pd => !pd.scenesMapped.Contains("Ant_Merchant_left") || pd.SeenAntMerchantDead);
+                case "antMerchantAlive":
+                    return new Func<PlayerData, bool>(pd => !pd.scenesMapped.Contains("Ant_Merchant_left") && !pd.SeenAntMerchantDead);
+                case "noBoat":
+                    return new Func<PlayerData, bool>(pd => pd.BayBoatbugTargetScene != "Bay_01" && !pd.UnlockedBaySubmersible);
+                case "hasBoat":
+                    return new Func<PlayerData, bool>(pd => pd.BayBoatbugTargetScene == "Bay_01" || pd.UnlockedBaySubmersible);
+            }
+
+            if (infos.Length < 2 || string.IsNullOrWhiteSpace(infos[1]))
+            {
+                if (ModConfig.Ins.DebugMode.Value)
+                    Debug.LogWarning($"CollectionPin: Extra \"{Extra}\" 缺少参数，已忽略");
+                return null;
+            }
             string key = infos[1];
             switch (infos[0])
             {
                 case "pdb":
-                    bool target = infos.Length < 3;
+                    bool target = infos.Length < 3;// 没有指定目标值时默认 true，但是有指定目标就是有3个参数了
                     return new Func<PlayerData, bool>(pd => pd.GetBool(key) == target);
                 case "pdi":
                     if (!int.TryParse(infos[2][1..], out int value))
                     {
-                        Debug.Log("pdi target parse failed");
+                        Debug.Log("pdi params not enough");
                         break;
                     }
                     switch (infos[2][0])
@@ -241,7 +290,12 @@ namespace CollectionPin.Scripts.MonoBehaviours
                         break;
                     }
                     return new Func<PlayerData, bool>(pd => pd.Collectables.GetData(key).Amount >= value);
+                case "zone":
+                    // 只有玩家身处 key 这座岛时才显示；一座岛的多个场景共用，用于坐标互相重叠的 DLC 岛屿
+                    PinIsland = key;
+                    return null;
             }
+
             return null;
         }
         public static bool QuestActive(QuestCompletionData.Completion quest)

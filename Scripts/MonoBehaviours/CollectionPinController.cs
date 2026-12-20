@@ -1,12 +1,10 @@
-﻿using CollectionPin.Scripts;
-using CollectionPin.Scripts.DataStruct;
+﻿using CollectionPin.Scripts.DataStruct;
 using CollectionPin.Scripts.Enums;
-using CollectionPin.Scripts.MonoBehaviours;
 using System;
 
-namespace CollectionPin
+namespace CollectionPin.Scripts.MonoBehaviours
 {
-    public partial class CollectionPinController : PinController
+    public class CollectionPinController : PinController
     {
         public AbilityType Ability { get; private set; }
         public string MapUnlock { get; private set; } = string.Empty;
@@ -15,29 +13,14 @@ namespace CollectionPin
 
         public void Initialize(CollectionPinData data, string mapUnlock)
         {
-            Pin = (PinType)data.PinType;
+            Pin = CollectionPinManager.Ins.ResolvePinType(data.PinType);
+            Icon = CollectionPinManager.Ins.ResolveIcon(data.Icon);
             Ability = (AbilityType)data.Ability;
             GetBool = data.GetBool;
             MapUnlock = mapUnlock;
             DataIndex = data.Index;
             ExtraCondition = AnalysisExtra(data.Extra);
             AnalysisData();
-            if (ExtraCondition != null)
-                return;
-            switch (GetBool)
-            {
-                //碎面甲，见到蚂蚁商人就不显示
-                case "Fractured Mask":
-                    ExtraCondition = new Func<PlayerData, bool>(pd
-                        => !pd.scenesMapped.Contains("Ant_Merchant_left") || pd.SeenAntMerchantDead);
-                    break;
-
-                //弧爪，蚂蚁商人死了显示 SeenAntMerchantDead这是另一个pd
-                case "Curve Claws":
-                    ExtraCondition = new Func<PlayerData, bool>(pd
-                        => !pd.scenesMapped.Contains("Ant_Merchant_left") && !pd.SeenAntMerchantDead);
-                    break;
-            }
         }
 
         public bool IsMatch(string key, string id) => key == Key && id == ID;
@@ -52,9 +35,6 @@ namespace CollectionPin
             if (Collected)
                 return null;
 
-            if (Pin == PinType.Container)
-                return false;
-
             var config = ModConfig.Ins;
 
             if (config.PinsFilter.TryGetValue(Pin, out var entry) && !entry.Value)
@@ -62,13 +42,23 @@ namespace CollectionPin
 
             PlayerData pd = PlayerData.instance;
 
+            // 只显示当前这张地图对应的组
             if (!string.IsNullOrEmpty(map) && MapUnlock != map)
                 return false;
+
+            // 显示哪张地图完全跟随游戏：游戏在岛上就只显示该岛地图，否则关掉所有岛屿地图块。
+            if (!IsOnDisplayedIsland())
+                return false;
+
+            // DebugMode 强制显示只针对「没填 GetBool」的裸点，本地点位硬条件已经在上面拦过
+            if (config.DebugMode.Value && string.IsNullOrEmpty(GetBool))
+                return true;
 
             if (config.ExtraLock.Value && ExtraCondition?.Invoke(pd) == false)
                 return false;
 
-            bool isMapUnlock = pd.GetBool(MapUnlock);
+            bool hasMapKey = !MapUnlock.StartsWith(CollectionPinManager.ZoneKeyPrefix, StringComparison.Ordinal);
+            bool isMapUnlock = hasMapKey && pd.GetBool(MapUnlock);
             if (Pin == PinType.Map)
             {
                 if (!pd.GetBool(ID))
@@ -80,7 +70,7 @@ namespace CollectionPin
                 }
                 return true;
             }
-            else if (config.MapLock.Value && !isMapUnlock)
+            else if (Pin != PinType.NewIsland && config.MapLock.Value && hasMapKey && !isMapUnlock)
                 return false;
 
             switch (Ability)
@@ -101,7 +91,7 @@ namespace CollectionPin
                     break;
             }
 
-            bool isContainerPin = Pin == PinType.ContainerPin;
+            bool isContainerPin = Pin == PinType.Container;
             if (isContainerPin && !string.IsNullOrEmpty(ID) && !pd.GetBool(ID))
                 return false;
 

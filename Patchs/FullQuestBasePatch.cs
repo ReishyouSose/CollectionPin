@@ -8,19 +8,41 @@ namespace CollectionPin.Patchs
     public static class FullQuestBasePatch
     {
         [HarmonyPatch(nameof(FullQuestBase.BeginQuest))]
-        [HarmonyPostfix]
-        private static void BeginQuest(FullQuestBase __instance)
+        [HarmonyPrefix]
+        private static void BeginQuest(FullQuestBase __instance, out bool __state)
         {
-            if (ModConfig.Ins.DebugMode.Value)
-                Debug.Log("Begin Quest:" + __instance.name);
+            __state = __instance.IsAccepted;
         }
+
+        [HarmonyPatch(nameof(FullQuestBase.BeginQuest))]
+        [HarmonyPostfix]
+        private static void BeginQuest(FullQuestBase __instance, bool __state)
+        {
+            if (__state || !__instance.IsAccepted)
+                return;
+
+            if (ModConfig.Ins.DebugMode.Value)
+                Debug.Log("Quest accepted: " + __instance.name);
+            CollectionPinManager.RefreshVisiblePins();
+        }
+
+        [HarmonyPatch(nameof(FullQuestBase.TryEndQuest))]
+        [HarmonyPrefix]
+        private static void TryEndQuest(FullQuestBase __instance, out bool __state)
+        {
+            __state = __instance.IsCompleted;
+        }
+
         [HarmonyPatch(nameof(FullQuestBase.TryEndQuest))]
         [HarmonyPostfix]
-        private static void TryEndQuest(FullQuestBase __instance, bool __result)
+        private static void TryEndQuest(FullQuestBase __instance, bool __result, bool __state)
         {
-            if (!ModConfig.Ins.DebugMode.Value || !__result)
+            if (__state || !__result || !__instance.IsCompleted)
                 return;
-            Debug.Log("Begin Quest:" + __instance.name);
+
+            if (ModConfig.Ins.DebugMode.Value)
+                Debug.Log("Quest completed: " + __instance.name);
+            CollectionPinManager.RefreshVisiblePins();
         }
     }
 }

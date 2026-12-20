@@ -2,39 +2,35 @@
   {
     "Pins": [
       {
-        "Type": 2,
+        "Type": "MemoryLocket",
         "X": -1001.23071,
         "Y": -5.59011,
         "Ability": 7,
-        "GetBool": "Belltown",
-        "Extra": null
+        "GetBool": "Belltown"
       },
       {
-        "Type": 22,
+        "Type": "Ability",
         "X": -1001.21405,
         "Y": -5.23923159,
         "Ability": 3,
-        "GetBool": "pdb|hasNeedolin",
-        "Extra": null
+        "GetBool": "pdb|hasNeedolin"
       },
       {
-        "Type": 16,
+        "Type": "Container",
         "X": -1000.75604,
         "Y": -6.044599,
         "Ability": 0,
-        "GetBool": "Bellhart_Shop",
-        "Extra": null
+        "GetBool": "Bellhart_Shop"
       },
       {
-        "Type": 16,
+        "Type": "Container",
         "X": -1001.27631,
         "Y": -6.50351667,
         "Ability": 0,
-        "GetBool": "Bellhart_Quest|visitedBellhartSaved",
-        "Extra": null
+        "GetBool": "Bellhart_Quest|visitedBellhartSaved"
       },
       {
-        "Type": 51,
+        "Type": "SoulHermit",
         "X": -1001.18066,
         "Y": -7.61852837,
         "Ability": 0,
@@ -47,44 +43,39 @@
   {
     "Pins": [
       {
-        "Type": 7,
+        "Type": "Map",
         "X": -990.2047,
         "Y": -2.14790726,
         "Ability": 0,
-        "GetBool": "pdb|visitedDustpens",
-        "Extra": null
+        "GetBool": "pdb|visitedDustpens"
       },
       {
-        "Type": 20,
+        "Type": "YellowTool",
         "X": -986.7174,
         "Y": -3.81985426,
         "Ability": 0,
-        "GetBool": "Barbed Wire",
-        "Extra": null
+        "GetBool": "Barbed Wire"
       },
       {
-        "Type": 36,
+        "Type": "SimpleKey",
         "X": -985.6235,
         "Y": 0.08664513,
         "Ability": 0,
-        "GetBool": "pdb|CollectedDustCageKey",
-        "Extra": null
+        "GetBool": "pdb|CollectedDustCageKey"
       },
       {
-        "Type": 47,
+        "Type": "Maggot",
         "X": -986.289063,
         "Y": -2.11572361,
         "Ability": 6,
-        "GetBool": "pdb|gotPickledRoachEgg",
-        "Extra": null
+        "GetBool": "pdb|gotPickledRoachEgg"
       },
       {
-        "Type": 16,
+        "Type": "Container",
         "X": -987.414063,
         "Y": -1.64305258,
         "Ability": 0,
-        "GetBool": "Brother",
-        "Extra": null
+        "GetBool": "Brother"
       }
     ],
     "MapUnlock": "HasDustpensMap"
@@ -92,47 +83,42 @@
   {
     "Pins": [
       {
-        "Type": 0,
+        "Type": "MaskShard",
         "X": -1014.50653,
         "Y": 8.831066,
         "Ability": 7,
-        "GetBool": "Peak_06",
-        "Extra": null
+        "GetBool": "Peak_06"
       },
       {
-        "Type": 7,
+        "Type": "Map",
         "X": -1013.9173,
         "Y": 4.94728374,
         "Ability": 0,
-        "GetBool": "pdb|visitedMountain",
-        "Extra": null
+        "GetBool": "pdb|visitedMountain"
       },
       {
-        "Type": 0,
+        "Type": "MaskShard",
         "X": -1021.64807,
         "Y": 6.596855,
         "Ability": 6,
-        "GetBool": "Peak_04c",
-        "Extra": null
+        "GetBool": "Peak_04c"
       },
       {
-        "Type": 19,
+        "Type": "BlueTool",
         "X": -1018.90985,
         "Y": 5.796547,
         "Ability": 0,
-        "GetBool": "Revenge Crystal",
-        "Extra": null
+        "GetBool": "Revenge Crystal"
       },
       {
-        "Type": 22,
+        "Type": "Ability",
         "X": -1012.41656,
         "Y": 13.15568,
         "Ability": 5,
-        "GetBool": "pdb|hasDoubleJump",
-        "Extra": null
+        "GetBool": "pdb|hasDoubleJump"
       },
       {
-        "Type": 19,
+        "Type": "BlueTool",
         "X": -1012.54449,
         "Y": 10.3450089,
         "Ability": 0,
@@ -140,7 +126,7 @@
         "Extra": "qst|Pinstress Battle|0"
       },
       {
-        "Type": 24,
+        "Type": "WebShot",
         "X": -1012.30127,
         "Y": 12.4236336,
         "Ability": 5,
@@ -153,68 +139,60 @@
   {
     "Pins": [
       {
-        "Type": 2,
+        "Type": "MemoryLocket",
         "X": -1009.06311,
         "Y": 5.71455,
         "Ability": 0,
-        "GetBool": "Slab_Cell_Quiet",
-        "Extra": null
+        "GetBool": "Slab_Cell_Quiet"
       },
       {
-        "Type": 28,
+        "Type": "WeaverEffigy",
         "X": -1007.71283,
         "Y": 4.165616,
         "Ability": 0,
-        "GetBool": "Weaver Totem Slab_Bottom",
-        "Extra": null
+        "GetBool": "Weaver Totem Slab_Bottom"
       },
       {
-        "Type": 7,
+        "Type": "Map",
         "X": -1007.97284,
         "Y": 7.223133,
         "Ability": 0,
-        "GetBool": "pdb|visitedSlab",
-        "Extra": null
+        "GetBool": "pdb|visitedSlab"
       },
       {
-        "Type": 37,
+        "Type": "SlabA",
         "X": -1011.39844,
         "Y": 7.11149025,
         "Ability": 0,
-        "GetBool": "pdb|HasSlabKeyA",
-        "Extra": null
+        "GetBool": "pdb|HasSlabKeyA"
       },
       {
-        "Type": 38,
+        "Type": "SlabB",
         "X": -1011.14789,
         "Y": 8.319229,
         "Ability": 0,
-        "GetBool": "pdb|HasSlabKeyB",
-        "Extra": null
+        "GetBool": "pdb|HasSlabKeyB"
       },
       {
-        "Type": 0,
+        "Type": "MaskShard",
         "X": -1009.10706,
         "Y": 9.127689,
         "Ability": 0,
-        "GetBool": "Slab_17",
-        "Extra": null
+        "GetBool": "Slab_17"
       },
       {
-        "Type": 1,
+        "Type": "SilkSpool",
         "X": -1011.81775,
         "Y": 6.92359734,
         "Ability": 0,
-        "GetBool": "Peak_01",
-        "Extra": null
+        "GetBool": "Peak_01"
       },
       {
-        "Type": 21,
+        "Type": "WhiteTool",
         "X": -1008.36438,
         "Y": 4.55861568,
         "Ability": 0,
-        "GetBool": "pdb|hasSilkBomb",
-        "Extra": null
+        "GetBool": "pdb|hasSilkBomb"
       }
     ],
     "MapUnlock": "HasSlabMap"
@@ -222,55 +200,49 @@
   {
     "Pins": [
       {
-        "Type": 30,
+        "Type": "RuneHarp",
         "X": -1002.43372,
         "Y": 8.719965,
         "Ability": 7,
-        "GetBool": "Weaver Record Conductor",
-        "Extra": null
+        "GetBool": "Weaver Record Conductor"
       },
       {
-        "Type": 7,
+        "Type": "Map",
         "X": -998.2274,
         "Y": 8.622482,
         "Ability": 0,
-        "GetBool": "pdb|visitedHang",
-        "Extra": null
+        "GetBool": "pdb|visitedHang"
       },
       {
-        "Type": 1,
+        "Type": "SilkSpool",
         "X": -1001.3255,
         "Y": 12.6001511,
         "Ability": 6,
-        "GetBool": "Hang_03_top",
-        "Extra": null
+        "GetBool": "Hang_03_top"
       },
       {
-        "Type": 18,
+        "Type": "RedTool",
         "X": -1000.27887,
         "Y": 10.4671936,
         "Ability": 0,
-        "GetBool": "Cogwork Flier",
-        "Extra": null
+        "GetBool": "Cogwork Flier"
       },
       {
-        "Type": 31,
+        "Type": "Cylinder",
         "X": -999.849,
         "Y": 9.633278,
         "Ability": 0,
-        "GetBool": "Psalm Cylinder Hang",
-        "Extra": null
+        "GetBool": "Psalm Cylinder Hang"
       },
       {
-        "Type": 18,
+        "Type": "RedTool",
         "X": -1000.18347,
         "Y": 8.796474,
         "Ability": 0,
-        "GetBool": "Rosary Cannon",
-        "Extra": null
+        "GetBool": "Rosary Cannon"
       },
       {
-        "Type": 19,
+        "Type": "BlueTool",
         "X": -998.4481,
         "Y": 9.071262,
         "Ability": 0,
@@ -283,60 +255,53 @@
   {
     "Pins": [
       {
-        "Type": 7,
+        "Type": "Map",
         "X": -991.946655,
         "Y": 8.849781,
         "Ability": 0,
-        "GetBool": "pdb|visitedArborium",
-        "Extra": null
+        "GetBool": "pdb|visitedArborium"
       },
       {
-        "Type": 12,
+        "Type": "CogHeartPart",
         "X": -991.9118,
         "Y": 9.216408,
         "Ability": 0,
-        "GetBool": "Arborium_10",
-        "Extra": null
+        "GetBool": "Arborium_10"
       },
       {
-        "Type": 9,
+        "Type": "MossBerry",
         "X": -993.5983,
         "Y": 8.833298,
         "Ability": 0,
-        "GetBool": "Arborium_04",
-        "Extra": null
+        "GetBool": "Arborium_04"
       },
       {
-        "Type": 2,
+        "Type": "MemoryLocket",
         "X": -994.7167,
         "Y": 9.68666649,
         "Ability": 0,
-        "GetBool": "Arborium_05",
-        "Extra": null
+        "GetBool": "Arborium_05"
       },
       {
-        "Type": 1,
+        "Type": "SilkSpool",
         "X": -996.0968,
         "Y": 9.033546,
         "Ability": 0,
-        "GetBool": "Arborium_09",
-        "Extra": null
+        "GetBool": "Arborium_09"
       },
       {
-        "Type": 43,
+        "Type": "Materium",
         "X": -993.1799,
         "Y": 10.6691551,
         "Ability": 0,
-        "GetBool": "Arborium_07|Collectable Item Pickup Materium",
-        "Extra": null
+        "GetBool": "Arborium_07|Collectable Item Pickup Materium"
       },
       {
-        "Type": 18,
+        "Type": "RedTool",
         "X": -992.3837,
         "Y": 10.6330185,
         "Ability": 0,
-        "GetBool": "Lightning Rod",
-        "Extra": null
+        "GetBool": "Lightning Rod"
       }
     ],
     "MapUnlock": "HasArboriumMap"
@@ -344,28 +309,25 @@
   {
     "Pins": [
       {
-        "Type": 7,
+        "Type": "Map",
         "X": -997.7154,
         "Y": 7.827812,
         "Ability": 0,
-        "GetBool": "pdb|visitedCogwork",
-        "Extra": null
+        "GetBool": "pdb|visitedCogwork"
       },
       {
-        "Type": 1,
+        "Type": "SilkSpool",
         "X": -995.3081,
         "Y": 5.45798874,
         "Ability": 0,
-        "GetBool": "Cog_07",
-        "Extra": null
+        "GetBool": "Cog_07"
       },
       {
-        "Type": 12,
+        "Type": "CogHeartPart",
         "X": -997.9775,
         "Y": 7.62651253,
         "Ability": 6,
-        "GetBool": "pdb|wokeSongChevalier",
-        "Extra": null
+        "GetBool": "pdb|wokeSongChevalier"
       }
     ],
     "MapUnlock": "HasCogMap"
@@ -373,15 +335,14 @@
   {
     "Pins": [
       {
-        "Type": 2,
+        "Type": "MemoryLocket",
         "X": -993.219055,
         "Y": 4.42079926,
         "Ability": 0,
-        "GetBool": "Bellway_City",
-        "Extra": null
+        "GetBool": "Bellway_City"
       },
       {
-        "Type": 40,
+        "Type": "Ward",
         "X": -990.782043,
         "Y": 7.917385,
         "Ability": 0,
@@ -389,76 +350,67 @@
         "Extra": "pdb|visitedEnclave|false"
       },
       {
-        "Type": 7,
+        "Type": "Map",
         "X": -1003.7738,
         "Y": 4.26374626,
         "Ability": 0,
-        "GetBool": "pdb|visitedHalls",
-        "Extra": null
+        "GetBool": "pdb|visitedHalls"
       },
       {
-        "Type": 6,
+        "Type": "PaleOil",
         "X": -994.2641,
         "Y": 6.557564,
         "Ability": 0,
-        "GetBool": "Library_03",
-        "Extra": null
+        "GetBool": "Library_03"
       },
       {
-        "Type": 0,
+        "Type": "MaskShard",
         "X": -999.730164,
         "Y": 7.389557,
         "Ability": 0,
-        "GetBool": "Song_09",
-        "Extra": null
+        "GetBool": "Song_09"
       },
       {
-        "Type": 12,
+        "Type": "CogHeartPart",
         "X": -1003.72119,
         "Y": 7.01561356,
         "Ability": 0,
-        "GetBool": "Song_26",
-        "Extra": null
+        "GetBool": "Song_26"
       },
       {
-        "Type": 6,
+        "Type": "PaleOil",
         "X": -998.6541,
         "Y": 6.546852,
         "Ability": 0,
-        "GetBool": "pdb|GotGourmandReward",
-        "Extra": null
+        "GetBool": "pdb|GotGourmandReward"
       },
       {
-        "Type": 16,
+        "Type": "Container",
         "X": -990.8502,
         "Y": 8.170021,
         "Ability": 0,
-        "GetBool": "Enclave_Shop",
-        "Extra": null
+        "GetBool": "Enclave_Shop"
       },
       {
-        "Type": 16,
+        "Type": "Container",
         "X": -1016.2489,
         "Y": 0.3672285,
         "Ability": 0,
-        "GetBool": "Grindle",
-        "Extra": null
+        "GetBool": "Grindle"
       },
       {
-        "Type": 16,
+        "Type": "Container",
         "X": -991.3478,
         "Y": 7.70743752,
         "Ability": 0,
-        "GetBool": "Enclave_Quest|visitedEnclave",
-        "Extra": null
+        "GetBool": "Enclave_Quest|visitedEnclave"
       },
       {
-        "Type": 7,
+        "Type": "Map",
         "X": -1003.7738,
         "Y": 4.26374626,
         "Ability": 0,
-        "GetBool": "pdb|visitedHalls",
-        "Extra": null
+        "GetBool": "pdb|visitedHalls"
       }
     ],
     "MapUnlock": "HasHallsMap"
@@ -466,63 +418,56 @@
   {
     "Pins": [
       {
-        "Type": 7,
+        "Type": "Map",
         "X": -991.1597,
         "Y": 7.474863,
         "Ability": 0,
-        "GetBool": "pdb|visitedLibrary",
-        "Extra": null
+        "GetBool": "pdb|visitedLibrary"
       },
       {
-        "Type": 2,
+        "Type": "MemoryLocket",
         "X": -988.4571,
         "Y": 6.643812,
         "Ability": 0,
-        "GetBool": "Library_08",
-        "Extra": null
+        "GetBool": "Library_08"
       },
       {
-        "Type": 0,
+        "Type": "MaskShard",
         "X": -989.9366,
         "Y": 5.92293358,
         "Ability": 0,
-        "GetBool": "Library_05",
-        "Extra": null
+        "GetBool": "Library_05"
       },
       {
-        "Type": 12,
+        "Type": "CogHeartPart",
         "X": -991.649,
         "Y": 4.702053,
         "Ability": 0,
-        "GetBool": "Library_16",
-        "Extra": null
+        "GetBool": "Library_16"
       },
       {
-        "Type": 31,
+        "Type": "Cylinder",
         "X": -989.8654,
         "Y": 7.15197754,
         "Ability": 0,
-        "GetBool": "Psalm Cylinder Library Roof",
-        "Extra": null
+        "GetBool": "Psalm Cylinder Library Roof"
       },
       {
-        "Type": 31,
+        "Type": "Cylinder",
         "X": -988.6418,
         "Y": 6.610092,
         "Ability": 0,
-        "GetBool": "Psalm Cylinder Librarian",
-        "Extra": null
+        "GetBool": "Psalm Cylinder Librarian"
       },
       {
-        "Type": 19,
+        "Type": "BlueTool",
         "X": -993.6354,
         "Y": 4.899252,
         "Ability": 0,
-        "GetBool": "Dazzle Bind",
-        "Extra": null
+        "GetBool": "Dazzle Bind"
       },
       {
-        "Type": 19,
+        "Type": "BlueTool",
         "X": -993.0354,
         "Y": 4.899252,
         "Ability": 0,
@@ -535,95 +480,84 @@
   {
     "Pins": [
       {
-        "Type": 27,
+        "Type": "BoneScroll",
         "X": -1004.68311,
         "Y": -0.101977348,
         "Ability": 0,
-        "GetBool": "Bone Record Understore_Map_Room",
-        "Extra": null
+        "GetBool": "Bone Record Understore_Map_Room"
       },
       {
-        "Type": 7,
+        "Type": "Map",
         "X": -1004.77173,
         "Y": 0.406037331,
         "Ability": 0,
-        "GetBool": "pdb|visitedUnderstore",
-        "Extra": null
+        "GetBool": "pdb|visitedUnderstore"
       },
       {
-        "Type": 3,
+        "Type": "CraftMetal",
         "X": -997.0085,
         "Y": -0.0372209549,
         "Ability": 0,
-        "GetBool": "Under_19b",
-        "Extra": null
+        "GetBool": "Under_19b"
       },
       {
-        "Type": 22,
+        "Type": "Ability",
         "X": -996.7295,
         "Y": 0.497851372,
         "Ability": 0,
-        "GetBool": "pdb|hasHarpoonDash",
-        "Extra": null
+        "GetBool": "pdb|hasHarpoonDash"
       },
       {
-        "Type": 31,
+        "Type": "Cylinder",
         "X": -1001.28162,
         "Y": 1.95770073,
         "Ability": 0,
-        "GetBool": "Psalm Cylinder Ward",
-        "Extra": null
+        "GetBool": "Psalm Cylinder Ward"
       },
       {
-        "Type": 2,
+        "Type": "MemoryLocket",
         "X": -1001.39496,
         "Y": 1.44366455,
         "Ability": 0,
-        "GetBool": "Under_08",
-        "Extra": null
+        "GetBool": "Under_08"
       },
       {
-        "Type": 1,
+        "Type": "SilkSpool",
         "X": -998.9438,
         "Y": -0.00100040436,
         "Ability": 0,
-        "GetBool": "Under_10",
-        "Extra": null
+        "GetBool": "Under_10"
       },
       {
-        "Type": 18,
+        "Type": "RedTool",
         "X": -1002.85657,
         "Y": -1.9642067,
         "Ability": 0,
-        "GetBool": "Screw Attack",
-        "Extra": null
+        "GetBool": "Screw Attack"
       },
       {
-        "Type": 1,
+        "Type": "SilkSpool",
         "X": -994.0207,
         "Y": -0.245174408,
         "Ability": 0,
-        "GetBool": "Library_11b",
-        "Extra": null
+        "GetBool": "Library_11b"
       },
       {
-        "Type": 60,
+        "Type": "ToolMaster",
         "X": -996.802734,
         "Y": 1.745389,
         "Ability": 0,
-        "GetBool": "Toolmaster",
-        "Extra": null
+        "GetBool": "Toolmaster"
       },
       {
-        "Type": 16,
+        "Type": "Container",
         "X": -995.8781,
         "Y": 1.51118183,
         "Ability": 0,
-        "GetBool": "Architect",
-        "Extra": null
+        "GetBool": "Architect"
       },
       {
-        "Type": 24,
+        "Type": "WebShot",
         "X": -995.8695,
         "Y": 2.004527,
         "Ability": 0,
@@ -636,71 +570,63 @@
   {
     "Pins": [
       {
-        "Type": 2,
+        "Type": "MemoryLocket",
         "X": -992.9389,
         "Y": -4.87349272,
         "Ability": 6,
-        "GetBool": "Halfway_01",
-        "Extra": null
+        "GetBool": "Halfway_01"
       },
       {
-        "Type": 7,
+        "Type": "Map",
         "X": -985.372742,
         "Y": -5.16588831,
         "Ability": 0,
-        "GetBool": "pdb|visitedGreymoor",
-        "Extra": null
+        "GetBool": "pdb|visitedGreymoor"
       },
       {
-        "Type": 2,
+        "Type": "MemoryLocket",
         "X": -994.6136,
         "Y": -5.965679,
         "Ability": 0,
-        "GetBool": "Greymoor_16",
-        "Extra": null
+        "GetBool": "Greymoor_16"
       },
       {
-        "Type": 56,
+        "Type": "Reaper",
         "X": -998.563965,
         "Y": -5.20822859,
         "Ability": 0,
-        "GetBool": "Reaper",
-        "Extra": null
+        "GetBool": "Reaper"
       },
       {
-        "Type": 27,
+        "Type": "BoneScroll",
         "X": -989.3481,
         "Y": -5.332463,
         "Ability": 0,
-        "GetBool": "Bone Record Greymoor_flooded_corridor",
-        "Extra": null
+        "GetBool": "Bone Record Greymoor_flooded_corridor"
       },
       {
-        "Type": 1,
+        "Type": "SilkSpool",
         "X": -986.003052,
         "Y": -3.03566122,
         "Ability": 3,
-        "GetBool": "Greymoor_02",
-        "Extra": null
+        "GetBool": "Greymoor_02"
       },
       {
-        "Type": 18,
+        "Type": "RedTool",
         "X": -981.9169,
         "Y": -3.71748686,
         "Ability": 0,
-        "GetBool": "Tri Pin",
-        "Extra": null
+        "GetBool": "Tri Pin"
       },
       {
-        "Type": 18,
+        "Type": "RedTool",
         "X": -998.972046,
         "Y": -3.40796375,
         "Ability": 3,
-        "GetBool": "Pimpilo",
-        "Extra": null
+        "GetBool": "Pimpilo"
       },
       {
-        "Type": 59,
+        "Type": "Witch",
         "X": -999.1692,
         "Y": -4.24001551,
         "Ability": 0,
@@ -708,28 +634,25 @@
         "Extra": "qst|Wood Witch Curse|0"
       },
       {
-        "Type": 16,
+        "Type": "Container",
         "X": -997.944031,
         "Y": -6.362922,
         "Ability": 0,
-        "GetBool": "Flea",
-        "Extra": null
+        "GetBool": "Flea"
       },
       {
-        "Type": 16,
+        "Type": "Container",
         "X": -992.6591,
         "Y": -4.401661,
         "Ability": 0,
-        "GetBool": "Greymoor",
-        "Extra": null
+        "GetBool": "Greymoor"
       },
       {
-        "Type": 21,
+        "Type": "WhiteTool",
         "X": -982.673157,
         "Y": -2.401474,
         "Ability": 0,
-        "GetBool": "pdb|hasThreadSphere",
-        "Extra": null
+        "GetBool": "pdb|hasThreadSphere"
       }
     ],
     "MapUnlock": "HasGreymoorMap"
@@ -737,71 +660,63 @@
   {
     "Pins": [
       {
-        "Type": 7,
+        "Type": "Map",
         "X": -983.6346,
         "Y": 1.69658566,
         "Ability": 6,
-        "GetBool": "pdb|visitedShadow",
-        "Extra": null
+        "GetBool": "pdb|visitedShadow"
       },
       {
-        "Type": 24,
+        "Type": "WebShot",
         "X": -978.252747,
         "Y": -0.5628605,
         "Ability": 0,
-        "GetBool": "Shadow_Weavehome",
-        "Extra": null
+        "GetBool": "Shadow_Weavehome"
       },
       {
-        "Type": 2,
+        "Type": "MemoryLocket",
         "X": -989.3569,
         "Y": 1.83824444,
         "Ability": 0,
-        "GetBool": "Shadow_20",
-        "Extra": null
+        "GetBool": "Shadow_20"
       },
       {
-        "Type": 2,
+        "Type": "MemoryLocket",
         "X": -980.453552,
         "Y": 4.378069,
         "Ability": 0,
-        "GetBool": "Shadow_27|Sack Corpse Pickup",
-        "Extra": null
+        "GetBool": "Shadow_27|Sack Corpse Pickup"
       },
       {
-        "Type": 19,
+        "Type": "BlueTool",
         "X": -983.6478,
         "Y": 3.87494755,
         "Ability": 0,
-        "GetBool": "Quick Sling",
-        "Extra": null
+        "GetBool": "Quick Sling"
       },
       {
-        "Type": 0,
+        "Type": "MaskShard",
         "X": -978.67804,
         "Y": 3.768425,
         "Ability": 0,
-        "GetBool": "Shadow_13",
-        "Extra": null
+        "GetBool": "Shadow_13"
       },
       {
-        "Type": 14,
+        "Type": "TwistedBud",
         "X": -987.9,
         "Y": 2.22864342,
         "Ability": 0,
-        "GetBool": "Shadow_20|Collectable Item Pickup (1)",
-        "Extra": null
+        "GetBool": "Shadow_20|Collectable Item Pickup (1)"
       },
       {
-        "Type": 50,
+        "Type": "SoulBug",
         "X": -983.63324,
         "Y": 6.448368,
         "Ability": 0,
-        "GetBool": "Shadow_Bilehaven_Room|Collectable Item Pickup (1)",
-        "Extra": null
+        "GetBool": "Shadow_Bilehaven_Room|Collectable Item Pickup (1)"
       },
       {
-        "Type": 18,
+        "Type": "RedTool",
         "X": -975.1386,
         "Y": 6.53153229,
         "Ability": 0,
@@ -814,60 +729,61 @@
   {
     "Pins": [
       {
-        "Type": 3,
+        "Type": "CraftMetal",
         "X": -974.245361,
         "Y": 7.475876,
         "Ability": 0,
-        "GetBool": "Aqueduct_05",
-        "Extra": null
+        "GetBool": "Aqueduct_05"
       },
       {
-        "Type": 7,
+        "Type": "Map",
         "X": -984.545837,
         "Y": 8.427856,
         "Ability": 0,
-        "GetBool": "pdb|visitedAqueducts",
-        "Extra": null
+        "GetBool": "pdb|visitedAqueducts"
       },
       {
-        "Type": 39,
+        "Type": "SlabC",
         "X": -987.03125,
         "Y": 7.663925,
         "Ability": 0,
-        "GetBool": "pdb|HasSlabKeyC",
-        "Extra": null
+        "GetBool": "pdb|HasSlabKeyC"
       },
       {
-        "Type": 19,
+        "Type": "BlueTool",
         "X": -980.8131,
         "Y": 8.135084,
         "Ability": 0,
-        "GetBool": "Maggot Charm",
-        "Extra": null
+        "GetBool": "Maggot Charm"
       },
       {
-        "Type": 21,
+        "Type": "WhiteTool",
         "X": -989.9114,
         "Y": 0.6786413,
         "Ability": 0,
-        "GetBool": "pdb|hasParry",
-        "Extra": null
+        "GetBool": "pdb|hasParry"
       },
       {
-        "Type": 19,
+        "Type": "BlueTool",
         "X": -985.904663,
         "Y": 6.854912,
         "Ability": 0,
-        "GetBool": "Longneedle",
-        "Extra": null
+        "GetBool": "Longneedle"
       },
       {
-        "Type": 16,
+        "Type": "Container",
         "X": -977.443542,
         "Y": 7.40002441,
         "Ability": 0,
-        "GetBool": "Flea",
-        "Extra": null
+        "GetBool": "Flea"
+      },
+      {
+        "Type": "Seafarer",
+        "X": -972.9375,
+        "Y": 5.009762,
+        "Ability": 0,
+        "GetBool": "Seafarer",
+        "Extra": "pdb|bayIntroSequenceCompleted|false"
       }
     ],
     "MapUnlock": "HasAqueductMap"
@@ -875,108 +791,95 @@
   {
     "Pins": [
       {
-        "Type": 2,
+        "Type": "MemoryLocket",
         "X": -979.4664,
         "Y": -7.74179363,
         "Ability": 7,
-        "GetBool": "Bone_East_25",
-        "Extra": null
+        "GetBool": "Bone_East_25"
       },
       {
-        "Type": 7,
+        "Type": "Map",
         "X": -986.8367,
         "Y": -11.760602,
         "Ability": 0,
-        "GetBool": "pdb|visitedWilds",
-        "Extra": null
+        "GetBool": "pdb|visitedWilds"
       },
       {
-        "Type": 22,
+        "Type": "Ability",
         "X": -983.8129,
         "Y": -11.9739876,
         "Ability": 0,
-        "GetBool": "pdb|hasBrolly",
-        "Extra": null
+        "GetBool": "pdb|hasBrolly"
       },
       {
-        "Type": 27,
+        "Type": "BoneScroll",
         "X": -982.314331,
         "Y": -12.182,
         "Ability": 2,
-        "GetBool": "Bone Record Bone_East_14",
-        "Extra": null
+        "GetBool": "Bone Record Bone_East_14"
       },
       {
-        "Type": 0,
+        "Type": "MaskShard",
         "X": -985.5176,
         "Y": -11.5608187,
         "Ability": 2,
-        "GetBool": "Bone_East_20",
-        "Extra": null
+        "GetBool": "Bone_East_20"
       },
       {
-        "Type": 19,
+        "Type": "BlueTool",
         "X": -988.0071,
         "Y": -11.9441061,
         "Ability": 0,
-        "GetBool": "Bell Bind",
-        "Extra": null
+        "GetBool": "Bell Bind"
       },
       {
-        "Type": 0,
+        "Type": "MaskShard",
         "X": -979.877136,
         "Y": -12.3251019,
         "Ability": 5,
-        "GetBool": "Bone_East_LavaChallenge|Heart Piece (1)",
-        "Extra": null
+        "GetBool": "Bone_East_LavaChallenge|Heart Piece (1)"
       },
       {
-        "Type": 20,
+        "Type": "YellowTool",
         "X": -976.019531,
         "Y": -12.6941452,
         "Ability": 0,
-        "GetBool": "Sprintmaster",
-        "Extra": null
+        "GetBool": "Sprintmaster"
       },
       {
-        "Type": 30,
+        "Type": "RuneHarp",
         "X": -977.25824,
         "Y": -13.1397076,
         "Ability": 0,
-        "GetBool": "Weaver Record Sprint_Challenge",
-        "Extra": null
+        "GetBool": "Weaver Record Sprint_Challenge"
       },
       {
-        "Type": 18,
+        "Type": "RedTool",
         "X": -986.334839,
         "Y": -10.4119692,
         "Ability": 7,
-        "GetBool": "Curve Claws Upgraded",
-        "Extra": null
+        "GetBool": "Curve Claws Upgraded"
       },
       {
-        "Type": 16,
+        "Type": "Container",
         "X": -985.7531,
         "Y": -9.295565,
         "Ability": 0,
-        "GetBool": "Rest",
-        "Extra": null
+        "GetBool": "Rest"
       },
       {
-        "Type": 20,
+        "Type": "YellowTool",
         "X": -987.566956,
         "Y": -10.6790495,
         "Ability": -1,
-        "GetBool": "Weighted Anklet",
-        "Extra": null
+        "GetBool": "Weighted Anklet"
       },
       {
-        "Type": 0,
+        "Type": "MaskShard",
         "X": -976.3546,
         "Y": -8.7829,
         "Ability": 7,
-        "GetBool": "qr|Sprintmaster Race",
-        "Extra": null
+        "GetBool": "qr|Sprintmaster Race"
       }
     ],
     "MapUnlock": "HasWildsMap"
@@ -984,31 +887,28 @@
   {
     "Pins": [
       {
-        "Type": 7,
+        "Type": "Map",
         "X": -990.8424,
         "Y": -9.166808,
         "Ability": 0,
-        "GetBool": "pdb|visitedHuntersTrail",
-        "Extra": null
+        "GetBool": "pdb|visitedHuntersTrail"
       },
       {
-        "Type": 2,
+        "Type": "MemoryLocket",
         "X": -989.7944,
         "Y": -9.099282,
         "Ability": 0,
-        "GetBool": "Ant_20",
-        "Extra": null
+        "GetBool": "Ant_20"
       },
       {
-        "Type": 58,
+        "Type": "Warrior",
         "X": -989.1128,
         "Y": -8.712221,
         "Ability": 2,
-        "GetBool": "Warrior",
-        "Extra": null
+        "GetBool": "Warrior"
       },
       {
-        "Type": 18,
+        "Type": "RedTool",
         "X": -993.4958,
         "Y": -7.402114,
         "Ability": 3,
@@ -1016,28 +916,27 @@
         "Extra": "pdb|SeenAntMerchantDead"
       },
       {
-        "Type": 16,
+        "Type": "Container",
         "X": -994.626465,
         "Y": -7.86457348,
         "Ability": 0,
-        "GetBool": "Ant",
-        "Extra": null
+        "GetBool": "Ant"
       },
       {
-        "Type": 19,
+        "Type": "BlueTool",
         "X": -994.5191,
         "Y": -7.758371,
         "Ability": 2,
         "GetBool": "Fractured Mask",
-        "Extra": null
+        "Extra": "meetAntMerchant"
       },
       {
-        "Type": 18,
+        "Type": "RedTool",
         "X": -994.9852,
         "Y": -7.758371,
         "Ability": 2,
         "GetBool": "Curve Claws",
-        "Extra": null
+        "Extra": "antMerchantAlive"
       }
     ],
     "MapUnlock": "HasHuntersNestMap"
@@ -1045,79 +944,70 @@
   {
     "Pins": [
       {
-        "Type": 7,
+        "Type": "Map",
         "X": -996.7831,
         "Y": -11.6273584,
         "Ability": 0,
-        "GetBool": "pdb|visitedDeepDocks",
-        "Extra": null
+        "GetBool": "pdb|visitedDeepDocks"
       },
       {
-        "Type": 22,
+        "Type": "Ability",
         "X": -995.3517,
         "Y": -10.1799364,
         "Ability": 0,
-        "GetBool": "pdb|hasDash",
-        "Extra": null
+        "GetBool": "pdb|hasDash"
       },
       {
-        "Type": 1,
+        "Type": "SilkSpool",
         "X": -995.7801,
         "Y": -12.9986439,
         "Ability": 0,
-        "GetBool": "Bone_East_13",
-        "Extra": null
+        "GetBool": "Bone_East_13"
       },
       {
-        "Type": 0,
+        "Type": "MaskShard",
         "X": -998.632935,
         "Y": -11.0083866,
         "Ability": 0,
-        "GetBool": "Dock_08",
-        "Extra": null
+        "GetBool": "Dock_08"
       },
       {
-        "Type": 1,
+        "Type": "SilkSpool",
         "X": -988.380066,
         "Y": -12.9480553,
         "Ability": 5,
-        "GetBool": "Dock_03c",
-        "Extra": null
+        "GetBool": "Dock_03c"
       },
       {
-        "Type": 3,
+        "Type": "CraftMetal",
         "X": -990.4418,
         "Y": -12.3873711,
         "Ability": 0,
-        "GetBool": "Dock_03|Collectable Item Pickup",
-        "Extra": null
+        "GetBool": "Dock_03|Collectable Item Pickup"
       },
       {
-        "Type": 18,
+        "Type": "RedTool",
         "X": -991.6689,
         "Y": -12.1108532,
         "Ability": 0,
-        "GetBool": "Flintstone",
-        "Extra": null
+        "GetBool": "Flintstone"
       },
       {
-        "Type": 2,
+        "Type": "MemoryLocket",
         "X": -996.1702,
         "Y": -15.3190374,
         "Ability": 0,
-        "GetBool": "Dock_13",
-        "Extra": null
+        "GetBool": "Dock_13"
       },
       {
-        "Type": 16,
+        "Type": "Container",
         "X": -994.5244,
         "Y": -12.0828981,
         "Ability": 0,
-        "GetBool": "Forge",
-        "Extra": null
+        "GetBool": "Forge"
       },
       {
-        "Type": 24,
+        "Type": "WebShot",
         "X": -994.0526,
         "Y": -12.0488634,
         "Ability": 0,
@@ -1130,39 +1020,35 @@
   {
     "Pins": [
       {
-        "Type": 20,
+        "Type": "YellowTool",
         "X": -1007.156,
         "Y": -10.1025467,
         "Ability": 0,
-        "GetBool": "Bone Necklace",
-        "Extra": null
+        "GetBool": "Bone Necklace"
       },
       {
-        "Type": 23,
+        "Type": "SilkHeart",
         "X": -1009.27014,
         "Y": -9.123899,
         "Ability": 0,
-        "GetBool": "Memory_Silk_Heart_BellBeast",
-        "Extra": null
+        "GetBool": "Memory_Silk_Heart_BellBeast"
       },
       {
-        "Type": 3,
+        "Type": "CraftMetal",
         "X": -1003.11731,
         "Y": -9.531281,
         "Ability": 0,
-        "GetBool": "Bone_07",
-        "Extra": null
+        "GetBool": "Bone_07"
       },
       {
-        "Type": 2,
+        "Type": "MemoryLocket",
         "X": -1005.715,
         "Y": -7.970865,
         "Ability": 3,
-        "GetBool": "Bone_18",
-        "Extra": null
+        "GetBool": "Bone_18"
       },
       {
-        "Type": 2,
+        "Type": "MemoryLocket",
         "X": -1006.00525,
         "Y": -10.3625221,
         "Ability": -1,
@@ -1170,23 +1056,21 @@
         "Extra": "qst|Rock Rollers|3"
       },
       {
-        "Type": 18,
+        "Type": "RedTool",
         "X": -1001.2088,
         "Y": -10.2096329,
         "Ability": 0,
-        "GetBool": "Straight Pin",
-        "Extra": null
+        "GetBool": "Straight Pin"
       },
       {
-        "Type": 5,
+        "Type": "ToolPouch",
         "X": -1000.64215,
         "Y": -10.2096329,
         "Ability": -2,
-        "GetBool": "pdi|pinGalleriesCompleted|>0",
-        "Extra": null
+        "GetBool": "pdi|pinGalleriesCompleted|>0"
       },
       {
-        "Type": 5,
+        "Type": "ToolPouch",
         "X": -1000.64215,
         "Y": -10.2096329,
         "Ability": -1,
@@ -1194,12 +1078,32 @@
         "Extra": "pdi|pinGalleriesCompleted|<1"
       },
       {
-        "Type": 16,
+        "Type": "Container",
         "X": -1005.48651,
         "Y": -10.3806038,
         "Ability": 0,
-        "GetBool": "Flea",
-        "Extra": null
+        "GetBool": "Flea"
+      },
+      {
+        "Type": "Rock",
+        "X": -1009.4339,
+        "Y": -10.0675478,
+        "Ability": 0,
+        "GetBool": "pdb|rockRollerDefeated_bone01"
+      },
+      {
+        "Type": "Rock",
+        "X": -1006.83813,
+        "Y": -7.81101,
+        "Ability": 0,
+        "GetBool": "pdb|rockRollerDefeated_bone06"
+      },
+      {
+        "Type": "Rock",
+        "X": -1002.71887,
+        "Y": -9.200453,
+        "Ability": 0,
+        "GetBool": "pdb|rockRollerDefeated_bone07"
       }
     ],
     "MapUnlock": "HasBoneforestMap"
@@ -1207,100 +1111,88 @@
   {
     "Pins": [
       {
-        "Type": 28,
+        "Type": "WeaverEffigy",
         "X": -1003.50726,
         "Y": -6.84345531,
         "Ability": 0,
-        "GetBool": "Weaver Totem Witch",
-        "Extra": null
+        "GetBool": "Weaver Totem Witch"
       },
       {
-        "Type": 10,
+        "Type": "PollipHeart",
         "X": -1003.8938,
         "Y": -5.291089,
         "Ability": 3,
-        "GetBool": "Shellwood_01",
-        "Extra": null
+        "GetBool": "Shellwood_01"
       },
       {
-        "Type": 10,
+        "Type": "PollipHeart",
         "X": -1006.13678,
         "Y": -4.01440334,
         "Ability": 0,
-        "GetBool": "Shellwood_20",
-        "Extra": null
+        "GetBool": "Shellwood_20"
       },
       {
-        "Type": 10,
+        "Type": "PollipHeart",
         "X": -1007.9054,
         "Y": -4.25176239,
         "Ability": 0,
-        "GetBool": "Shellwood_10",
-        "Extra": null
+        "GetBool": "Shellwood_10"
       },
       {
-        "Type": 7,
+        "Type": "Map",
         "X": -1007.30481,
         "Y": -6.19391441,
         "Ability": 0,
-        "GetBool": "pdb|visitedShellwood",
-        "Extra": null
+        "GetBool": "pdb|visitedShellwood"
       },
       {
-        "Type": 0,
+        "Type": "MaskShard",
         "X": -1006.02075,
         "Y": -4.78803635,
         "Ability": 0,
-        "GetBool": "Shellwood_14",
-        "Extra": null
+        "GetBool": "Shellwood_14"
       },
       {
-        "Type": 22,
+        "Type": "Ability",
         "X": -1007.42151,
         "Y": -3.34831619,
         "Ability": 0,
-        "GetBool": "pdb|hasWalljump",
-        "Extra": null
+        "GetBool": "pdb|hasWalljump"
       },
       {
-        "Type": 10,
+        "Type": "PollipHeart",
         "X": -1006.31348,
         "Y": -2.75870132,
         "Ability": 3,
-        "GetBool": "Shellwood_26",
-        "Extra": null
+        "GetBool": "Shellwood_26"
       },
       {
-        "Type": 10,
+        "Type": "PollipHeart",
         "X": -1004.41614,
         "Y": -4.76659,
         "Ability": 3,
-        "GetBool": "Shellwood_15",
-        "Extra": null
+        "GetBool": "Shellwood_15"
       },
       {
-        "Type": 10,
+        "Type": "PollipHeart",
         "X": -1005.44836,
         "Y": -5.27994251,
         "Ability": 0,
-        "GetBool": "Shellwood_02",
-        "Extra": null
+        "GetBool": "Shellwood_02"
       },
       {
-        "Type": 18,
+        "Type": "RedTool",
         "X": -1002.84039,
         "Y": -5.99110556,
         "Ability": 0,
-        "GetBool": "Harpoon",
-        "Extra": null
+        "GetBool": "Harpoon"
       },
       {
-        "Type": 16,
+        "Type": "Container",
         "X": -1007.23834,
         "Y": -5.52211046,
         "Ability": 0,
-        "GetBool": "FlowerHeart",
-        "Extra": null
+        "GetBool": "FlowerHeart"
       }
     ],
     "MapUnlock": "HasShellwoodMap"
@@ -1308,60 +1200,53 @@
   {
     "Pins": [
       {
-        "Type": 7,
+        "Type": "Map",
         "X": -1011.90027,
         "Y": -2.77497768,
         "Ability": 0,
-        "GetBool": "pdb|visitedCoral",
-        "Extra": null
+        "GetBool": "pdb|visitedCoral"
       },
       {
-        "Type": 2,
+        "Type": "MemoryLocket",
         "X": -1014.6344,
         "Y": -3.074627,
         "Ability": 0,
-        "GetBool": "Coral_02|Collectable Item Pickup (1)",
-        "Extra": null
+        "GetBool": "Coral_02|Collectable Item Pickup (1)"
       },
       {
-        "Type": 19,
+        "Type": "BlueTool",
         "X": -1018.22772,
         "Y": -0.7100067,
         "Ability": -2,
-        "GetBool": "Magnetite Dice",
-        "Extra": null
+        "GetBool": "Magnetite Dice"
       },
       {
-        "Type": 3,
+        "Type": "CraftMetal",
         "X": -1011.739,
         "Y": -0.534191132,
         "Ability": 0,
-        "GetBool": "Coral_32",
-        "Extra": null
+        "GetBool": "Coral_32"
       },
       {
-        "Type": 0,
+        "Type": "MaskShard",
         "X": -1018.26855,
         "Y": -2.66778374,
         "Ability": 0,
-        "GetBool": "Coral_19b",
-        "Extra": null
+        "GetBool": "Coral_19b"
       },
       {
-        "Type": 22,
+        "Type": "Ability",
         "X": -1019.58203,
         "Y": -1.53587055,
         "Ability": 0,
-        "GetBool": "pdb|hasChargeSlash",
-        "Extra": null
+        "GetBool": "pdb|hasChargeSlash"
       },
       {
-        "Type": 16,
+        "Type": "Container",
         "X": -1009.48584,
         "Y": 0.7532978,
         "Ability": 0,
-        "GetBool": "Flea",
-        "Extra": null
+        "GetBool": "Flea"
       }
     ],
     "MapUnlock": "HasJudgeStepsMap"
@@ -1369,20 +1254,18 @@
   {
     "Pins": [
       {
-        "Type": 7,
+        "Type": "Map",
         "X": -1006.74481,
         "Y": 0.84029007,
         "Ability": 0,
-        "GetBool": "pdb|visitedGrandGate",
-        "Extra": null
+        "GetBool": "pdb|visitedGrandGate"
       },
       {
-        "Type": 1,
+        "Type": "SilkSpool",
         "X": -1007.04816,
         "Y": 2.277052,
         "Ability": 0,
-        "GetBool": "Song_19_entrance",
-        "Extra": null
+        "GetBool": "Song_19_entrance"
       }
     ],
     "MapUnlock": "HasSongGateMap"
@@ -1390,52 +1273,46 @@
   {
     "Pins": [
       {
-        "Type": 2,
+        "Type": "MemoryLocket",
         "X": -1019.44238,
         "Y": 1.01537609,
         "Ability": 0,
-        "GetBool": "Coral_23",
-        "Extra": null
+        "GetBool": "Coral_23"
       },
       {
-        "Type": 7,
+        "Type": "Map",
         "X": -1016.3302,
         "Y": 2.04480171,
         "Ability": 0,
-        "GetBool": "pdb|visitedCoralRiver",
-        "Extra": null
+        "GetBool": "pdb|visitedCoralRiver"
       },
       {
-        "Type": 19,
+        "Type": "BlueTool",
         "X": -1015.36536,
         "Y": 4.399534,
         "Ability": 0,
-        "GetBool": "Zap Imbuement",
-        "Extra": null
+        "GetBool": "Zap Imbuement"
       },
       {
-        "Type": 18,
+        "Type": "RedTool",
         "X": -1020.01288,
         "Y": 4.278735,
         "Ability": 0,
-        "GetBool": "Conch Drill",
-        "Extra": null
+        "GetBool": "Conch Drill"
       },
       {
-        "Type": 48,
+        "Type": "Fruit",
         "X": -1018.02734,
         "Y": 2.810318,
         "Ability": 0,
-        "GetBool": "Coral_41",
-        "Extra": null
+        "GetBool": "Coral_41"
       },
       {
-        "Type": 36,
+        "Type": "SimpleKey",
         "X": -1008.70319,
         "Y": 2.44687176,
         "Ability": 0,
-        "GetBool": "Bellshrine_Coral",
-        "Extra": null
+        "GetBool": "Bellshrine_Coral"
       }
     ],
     "MapUnlock": "HasCoralMap"
@@ -1443,127 +1320,112 @@
   {
     "Pins": [
       {
-        "Type": 9,
+        "Type": "MossBerry",
         "X": -1009.69153,
         "Y": -8.904056,
         "Ability": 0,
-        "GetBool": "pdb|mosstownAspidBerryCollected",
-        "Extra": null
+        "GetBool": "pdb|mosstownAspidBerryCollected"
       },
       {
-        "Type": 9,
+        "Type": "MossBerry",
         "X": -1011.85358,
         "Y": -10.4096479,
         "Ability": -2,
-        "GetBool": "pdb|bonetownAspidBerryCollected",
-        "Extra": null
+        "GetBool": "pdb|bonetownAspidBerryCollected"
       },
       {
-        "Type": 9,
+        "Type": "MossBerry",
         "X": -1012.62634,
         "Y": -11.96027,
         "Ability": 0,
-        "GetBool": "Tut_01b",
-        "Extra": null
+        "GetBool": "Tut_01b"
       },
       {
-        "Type": 9,
+        "Type": "MossBerry",
         "X": -1014.328,
         "Y": -12.7441187,
         "Ability": 0,
-        "GetBool": "Tut_02",
-        "Extra": null
+        "GetBool": "Tut_02"
       },
       {
-        "Type": 9,
+        "Type": "MossBerry",
         "X": -1017.806,
         "Y": -11.02588,
         "Ability": 0,
-        "GetBool": "pdb|bonegraveAspidBerryCollected",
-        "Extra": null
+        "GetBool": "pdb|bonegraveAspidBerryCollected"
       },
       {
-        "Type": 29,
+        "Type": "ChoralCommandment",
         "X": -1013.09247,
         "Y": -8.629964,
         "Ability": 0,
-        "GetBool": "Seal Chit Aspid_01",
-        "Extra": null
+        "GetBool": "Seal Chit Aspid_01"
       },
       {
-        "Type": 21,
+        "Type": "WhiteTool",
         "X": -1011.35938,
         "Y": -8.248061,
         "Ability": 0,
-        "GetBool": "pdb|hasNeedleThrow",
-        "Extra": null
+        "GetBool": "pdb|hasNeedleThrow"
       },
       {
-        "Type": 57,
+        "Type": "Wanderer",
         "X": -1018.69958,
         "Y": -11.4715357,
         "Ability": 0,
-        "GetBool": "Wanderer",
-        "Extra": null
+        "GetBool": "Wanderer"
       },
       {
-        "Type": 28,
+        "Type": "WeaverEffigy",
         "X": -1014.19128,
         "Y": -10.2424831,
         "Ability": 1,
-        "GetBool": "Weaver Totem Bonetown_upper_room",
-        "Extra": null
+        "GetBool": "Weaver Totem Bonetown_upper_room"
       },
       {
-        "Type": 1,
+        "Type": "SilkSpool",
         "X": -1010.99622,
         "Y": -9.931442,
         "Ability": 0,
-        "GetBool": "Bone_11b",
-        "Extra": null
+        "GetBool": "Bone_11b"
       },
       {
-        "Type": 61,
+        "Type": "Spell",
         "X": -1016.14221,
         "Y": -11.9934006,
         "Ability": 7,
-        "GetBool": "Spell",
-        "Extra": null
+        "GetBool": "Spell"
       },
       {
-        "Type": 16,
+        "Type": "Container",
         "X": -1009.36206,
         "Y": -8.606008,
         "Ability": 0,
-        "GetBool": "Druid",
-        "Extra": null
+        "GetBool": "Druid"
       },
       {
-        "Type": 16,
+        "Type": "Container",
         "X": -1011.38586,
         "Y": -10.847331,
         "Ability": 0,
-        "GetBool": "Bonetown_Shop",
-        "Extra": null
+        "GetBool": "Bonetown_Shop"
       },
       {
-        "Type": 16,
+        "Type": "Container",
         "X": -1011.898,
         "Y": -11.294692,
         "Ability": -2,
-        "GetBool": "Bonetown_Quest|visitedBoneBottom",
-        "Extra": null
+        "GetBool": "Bonetown_Quest|visitedBoneBottom"
       },
       {
-        "Type": 9,
+        "Type": "MossBerry",
         "X": -1010.38159,
         "Y": -10.4185362,
         "Ability": -1,
-        "GetBool": "pdb|bonetownAspidBerryCollected",
-        "Extra": null
+        "GetBool": "pdb|bonetownAspidBerryCollected"
       },
       {
-        "Type": 52,
+        "Type": "SoulChurch",
         "X": -1015.63489,
         "Y": -11.2683945,
         "Ability": 0,
@@ -1576,15 +1438,14 @@
   {
     "Pins": [
       {
-        "Type": 0,
+        "Type": "MaskShard",
         "X": -1016.6427,
         "Y": -9.624106,
         "Ability": 0,
-        "GetBool": "Crawl_02",
-        "Extra": null
+        "GetBool": "Crawl_02"
       },
       {
-        "Type": 11,
+        "Type": "PlasmifiedBlood",
         "X": -1017.18445,
         "Y": -9.965464,
         "Ability": 0,
@@ -1592,7 +1453,7 @@
         "Extra": "qst|Extractor Blue|0"
       },
       {
-        "Type": 11,
+        "Type": "PlasmifiedBlood",
         "X": -1019.85461,
         "Y": -9.859772,
         "Ability": 0,
@@ -1600,7 +1461,7 @@
         "Extra": "qst|Extractor Blue|0"
       },
       {
-        "Type": 11,
+        "Type": "PlasmifiedBlood",
         "X": -1017.93304,
         "Y": -8.554058,
         "Ability": 0,
@@ -1608,44 +1469,39 @@
         "Extra": "qst|Extractor Blue|0"
       },
       {
-        "Type": 20,
+        "Type": "YellowTool",
         "X": -1015.62006,
         "Y": -7.35923243,
         "Ability": 0,
-        "GetBool": "Dead Mans Purse|Shell Satchel",
-        "Extra": null
+        "GetBool": "Dead Mans Purse|Shell Satchel"
       },
       {
-        "Type": 21,
+        "Type": "WhiteTool",
         "X": -1023.2981,
         "Y": -8.611475,
         "Ability": 5,
-        "GetBool": "pdb|hasSilkCharge",
-        "Extra": null
+        "GetBool": "pdb|hasSilkCharge"
       },
       {
-        "Type": 2,
+        "Type": "MemoryLocket",
         "X": -1018.67487,
         "Y": -10.1540384,
         "Ability": 0,
-        "GetBool": "Crawl_09",
-        "Extra": null
+        "GetBool": "Crawl_09"
       },
       {
-        "Type": 7,
+        "Type": "Map",
         "X": -1015.994,
         "Y": -7.80312,
         "Ability": 0,
-        "GetBool": "pdb|visitedCrawl",
-        "Extra": null
+        "GetBool": "pdb|visitedCrawl"
       },
       {
-        "Type": 16,
+        "Type": "Container",
         "X": -1017.92371,
         "Y": -7.534723,
         "Ability": 3,
-        "GetBool": "BlueScientist",
-        "Extra": null
+        "GetBool": "BlueScientist"
       }
     ],
     "MapUnlock": "HasCrawlMap"
@@ -1653,68 +1509,60 @@
   {
     "Pins": [
       {
-        "Type": 7,
+        "Type": "Map",
         "X": -1009.09747,
         "Y": -12.3630772,
         "Ability": 4,
-        "GetBool": "pdb|visitedWeave",
-        "Extra": null
+        "GetBool": "pdb|visitedWeave"
       },
       {
-        "Type": 9,
+        "Type": "MossBerry",
         "X": -1013.01654,
         "Y": -13.5254917,
         "Ability": 0,
-        "GetBool": "Weave_03",
-        "Extra": null
+        "GetBool": "Weave_03"
       },
       {
-        "Type": 19,
+        "Type": "BlueTool",
         "X": -1015.44269,
         "Y": -13.6364584,
         "Ability": 0,
-        "GetBool": "White Ring",
-        "Extra": null
+        "GetBool": "White Ring"
       },
       {
-        "Type": 18,
+        "Type": "RedTool",
         "X": -1010.078,
         "Y": -12.75113,
         "Ability": 6,
-        "GetBool": "Silk Snare",
-        "Extra": null
+        "GetBool": "Silk Snare"
       },
       {
-        "Type": 1,
+        "Type": "SilkSpool",
         "X": -1011.82257,
         "Y": -13.1224117,
         "Ability": 0,
-        "GetBool": "Weave_11",
-        "Extra": null
+        "GetBool": "Weave_11"
       },
       {
-        "Type": 30,
+        "Type": "RuneHarp",
         "X": -1008.144,
         "Y": -12.3655567,
         "Ability": 0,
-        "GetBool": "Weaver Record Weave_08",
-        "Extra": null
+        "GetBool": "Weaver Record Weave_08"
       },
       {
-        "Type": 0,
+        "Type": "MaskShard",
         "X": -1006.71594,
         "Y": -12.7072306,
         "Ability": 0,
-        "GetBool": "Weave_05b",
-        "Extra": null
+        "GetBool": "Weave_05b"
       },
       {
-        "Type": 16,
+        "Type": "Container",
         "X": -1008.58057,
         "Y": -13.85895,
         "Ability": 0,
-        "GetBool": "CrestUpgrade",
-        "Extra": null
+        "GetBool": "CrestUpgrade"
       }
     ],
     "MapUnlock": "HasWeavehomeMap"
@@ -1722,63 +1570,56 @@
   {
     "Pins": [
       {
-        "Type": 29,
+        "Type": "ChoralCommandment",
         "X": -996.0615,
         "Y": 3.99899387,
         "Ability": 7,
-        "GetBool": "Seal Chit Silk Siphon",
-        "Extra": null
+        "GetBool": "Seal Chit Silk Siphon"
       },
       {
-        "Type": 7,
+        "Type": "Map",
         "X": -998.67334,
         "Y": 3.08457279,
         "Ability": 0,
-        "GetBool": "pdb|visitedWard",
-        "Extra": null
+        "GetBool": "pdb|visitedWard"
       },
       {
-        "Type": 1,
+        "Type": "SilkSpool",
         "X": -999.0635,
         "Y": 2.85787582,
         "Ability": 0,
-        "GetBool": "Ward_01",
-        "Extra": null
+        "GetBool": "Ward_01"
       },
       {
-        "Type": 19,
+        "Type": "BlueTool",
         "X": -996.691345,
         "Y": 3.334323,
         "Ability": 0,
-        "GetBool": "Quickbind",
-        "Extra": null
+        "GetBool": "Quickbind"
       },
       {
-        "Type": 41,
+        "Type": "Doctor",
         "X": -996.269348,
         "Y": 3.72326851,
         "Ability": 5,
-        "GetBool": "pdb|collectedWardBossKey",
-        "Extra": null
+        "GetBool": "pdb|collectedWardBossKey"
       },
       {
-        "Type": 29,
+        "Type": "ChoralCommandment",
         "X": -1001.28363,
         "Y": 3.57906342,
         "Ability": 0,
-        "GetBool": "Seal Chit Ward Corpse",
-        "Extra": null
+        "GetBool": "Seal Chit Ward Corpse"
       },
       {
-        "Type": 23,
+        "Type": "SilkHeart",
         "X": -1001.21143,
         "Y": 2.21344185,
         "Ability": 0,
-        "GetBool": "Memory_Silk_Heart_WardBoss",
-        "Extra": null
+        "GetBool": "Memory_Silk_Heart_WardBoss"
       },
       {
-        "Type": 1,
+        "Type": "SilkSpool",
         "X": -996.273254,
         "Y": 3.318595,
         "Ability": 0,
@@ -1791,28 +1632,25 @@
   {
     "Pins": [
       {
-        "Type": 7,
+        "Type": "Map",
         "X": -998.4687,
         "Y": 14.4181557,
         "Ability": 0,
-        "GetBool": "pdb|visitedCradle",
-        "Extra": null
+        "GetBool": "pdb|visitedCradle"
       },
       {
-        "Type": 23,
+        "Type": "SilkHeart",
         "X": -997.341248,
         "Y": 13.0423412,
         "Ability": 0,
-        "GetBool": "Memory_Silk_Heart_LaceTower",
-        "Extra": null
+        "GetBool": "Memory_Silk_Heart_LaceTower"
       },
       {
-        "Type": 21,
+        "Type": "WhiteTool",
         "X": -997.1906,
         "Y": 16.0541382,
         "Ability": 7,
-        "GetBool": "pdb|hasSilkBossNeedle",
-        "Extra": null
+        "GetBool": "pdb|hasSilkBossNeedle"
       }
     ],
     "MapUnlock": "HasCradleMap"
@@ -1820,28 +1658,25 @@
   {
     "Pins": [
       {
-        "Type": 32,
+        "Type": "ArcanaEgg",
         "X": -998.950745,
         "Y": -19.117918,
         "Ability": 0,
-        "GetBool": "Ancient Egg Abyss Middle",
-        "Extra": null
+        "GetBool": "Ancient Egg Abyss Middle"
       },
       {
-        "Type": 44,
+        "Type": "Farsight",
         "X": -992.6673,
         "Y": -18.9823761,
         "Ability": 0,
-        "GetBool": "Abyss_08",
-        "Extra": null
+        "GetBool": "Abyss_08"
       },
       {
-        "Type": 22,
+        "Type": "Ability",
         "X": -993.803467,
         "Y": -20.3017616,
         "Ability": 0,
-        "GetBool": "pdb|hasSuperJump",
-        "Extra": null
+        "GetBool": "pdb|hasSuperJump"
       }
     ],
     "MapUnlock": "HasAbyssMap"
@@ -1849,7 +1684,7 @@
   {
     "Pins": [
       {
-        "Type": 7,
+        "Type": "Map",
         "X": -975.9928,
         "Y": -4.73660946,
         "Ability": -1,
@@ -1862,7 +1697,7 @@
   {
     "Pins": [
       {
-        "Type": 3,
+        "Type": "CraftMetal",
         "X": -998.1625,
         "Y": -0.948514938,
         "Ability": 3,
@@ -1870,7 +1705,7 @@
         "Extra": "pdb|HasGreymoorMap"
       },
       {
-        "Type": 27,
+        "Type": "BoneScroll",
         "X": -995.384949,
         "Y": -0.739971161,
         "Ability": 0,
@@ -1878,7 +1713,7 @@
         "Extra": "pdb|HasGreymoorMap"
       },
       {
-        "Type": 0,
+        "Type": "MaskShard",
         "X": -992.5003,
         "Y": -1.71790886,
         "Ability": 3,
@@ -1886,7 +1721,7 @@
         "Extra": "pdb|HasGreymoorMap"
       },
       {
-        "Type": 19,
+        "Type": "BlueTool",
         "X": -1001.78143,
         "Y": -2.07956982,
         "Ability": 3,
@@ -1895,5 +1730,290 @@
       }
     ],
     "MapUnlock": "visitedWisp"
+  },
+  {
+    "Pins": [
+      {
+        "Type": "Map",
+        "X": -976.0003,
+        "Y": 0.730660439,
+        "Ability": 0,
+        "GetBool": "pdb|visitedBayTown"
+      },
+      {
+        "Type": "Container",
+        "X": -975.919434,
+        "Y": 0.9585991,
+        "Ability": 0,
+        "GetBool": "BayTown_Shop",
+        "Extra": "noBoat"
+      },
+      {
+        "Type": "Container",
+        "X": -976.1752,
+        "Y": 0.974102,
+        "Ability": 0,
+        "GetBool": "BayTown_Shop",
+        "Extra": "hasBoat"
+      },
+      {
+        "Type": "Container",
+        "X": -976.17334,
+        "Y": 1.57115269,
+        "Ability": 0,
+        "GetBool": "BayTown_Quest"
+      },
+      {
+        "Type": "Egg",
+        "X": -976.0947,
+        "Y": 4.48017025,
+        "Ability": 0,
+        "GetBool": "Bay_02|Collectable Item Pickup Egg"
+      },
+      {
+        "Type": "Egg",
+        "X": -973.662231,
+        "Y": 5.09069633,
+        "Ability": 0,
+        "GetBool": "Bay_02|Collectable Item Pickup Egg (5)"
+      },
+      {
+        "Type": "Egg",
+        "X": -973.4733,
+        "Y": 5.09069633,
+        "Ability": 0,
+        "GetBool": "Bay_02|Collectable Item Pickup Egg (3)"
+      },
+      {
+        "Type": "Egg",
+        "X": -975.0986,
+        "Y": 2.370904,
+        "Ability": 0,
+        "GetBool": "Bay_02|Collectable Item Pickup Egg (4)"
+      },
+      {
+        "Type": "Egg",
+        "X": -974.554443,
+        "Y": 3.28501034,
+        "Ability": 0,
+        "GetBool": "Bay_02|Collectable Item Pickup Egg (1)"
+      },
+      {
+        "Type": "Bait",
+        "X": -977.075562,
+        "Y": 4.455021,
+        "Ability": 0,
+        "GetBool": "Bay_06"
+      },
+      {
+        "Type": "Egg",
+        "X": -974.2288,
+        "Y": 4.42875671,
+        "Ability": 0,
+        "GetBool": "Bay_02|Collectable Item Pickup Egg (2)"
+      },
+      {
+        "Type": "Container",
+        "Icon": "Sea",
+        "X": -973.039368,
+        "Y": 0.9544468,
+        "Ability": 0,
+        "GetBool": "Sea"
+      }
+    ],
+    "MapUnlock": "HasBayTownMap"
+  },
+  {
+    "Pins": [
+      {
+        "Type": "Bait",
+        "X": -967.0265,
+        "Y": 1.42698479,
+        "Ability": 0,
+        "GetBool": "Bay_Island_Twins",
+        "Extra": "zone|Bay_Island_Twins"
+      },
+      {
+        "Type": "Bait",
+        "X": -965.325,
+        "Y": 0.68021965,
+        "Ability": 0,
+        "GetBool": "Bay_Island_Clam",
+        "Extra": "zone|Bay_Island_Clam"
+      },
+      {
+        "Type": "Bait",
+        "X": -966.8864,
+        "Y": 0.6756239,
+        "Ability": 0,
+        "GetBool": "Bay_Island_Test",
+        "Extra": "zone|Bay_Island_Test"
+      },
+      {
+        "Type": "Container",
+        "X": -966.8458,
+        "Y": 1.24640274,
+        "Ability": 0,
+        "GetBool": "Fish_Quest",
+        "Extra": "zone|Bay_Mansion"
+      },
+      {
+        "Type": "ChoralCommandment",
+        "X": -965.775269,
+        "Y": -0.0258769989,
+        "Ability": 0,
+        "GetBool": "Seal Chit Bay Mansion Basement",
+        "Extra": "zone|Bay_Mansion"
+      },
+      {
+        "Type": "Brig",
+        "X": -960.4009,
+        "Y": 0.650099754,
+        "Ability": 0,
+        "GetBool": "Bay_Island_Test|Collectable Item Pickup Brig Key",
+        "Extra": "zone|Bay_Island_Test"
+      },
+      {
+        "Type": "LocketLure",
+        "X": -965.8873,
+        "Y": 1.95960617,
+        "Ability": 0,
+        "GetBool": "pdb|HasLocketLure",
+        "Extra": "zone|Bay_Mansion"
+      },
+      {
+        "Type": "NewIsland",
+        "X": -967.57074,
+        "Y": 3.5499506,
+        "Ability": 0,
+        "GetBool": "pdb|DiscoveredLocation_Blue",
+        "Extra": "zone|Bay_Island_Clam"
+      },
+      {
+        "Type": "NewIsland",
+        "X": -965.796448,
+        "Y": 2.29097366,
+        "Ability": 0,
+        "GetBool": "pdb|DiscoveredLocation_Reef",
+        "Extra": "zone|Bay_Island_Twins"
+      }
+    ],
+    "MapUnlock": "HasBaySeaMap"
+  },
+  {
+    "Pins": [
+      {
+        "Type": "Map",
+        "X": -965.44,
+        "Y": 2.82864475,
+        "Ability": 0,
+        "GetBool": "pdb|visitedBayBlueIsland",
+        "Extra": "zone|Bay_Island"
+      },
+      {
+        "Type": "Searcher",
+        "X": -965.447632,
+        "Y": 2.85477066,
+        "Ability": 0,
+        "GetBool": "Bay_Island_Lab",
+        "Extra": "zone|Bay_Island"
+      },
+      {
+        "Type": "RedTool",
+        "X": -963.180969,
+        "Y": 2.52452374,
+        "Ability": 0,
+        "GetBool": "Dustpilo",
+        "Extra": "zone|Bay_Island"
+      },
+      {
+        "Type": "Container",
+        "X": -968.391541,
+        "Y": 0.58840847,
+        "Ability": 0,
+        "GetBool": "Bay_Island_Fish",
+        "Extra": "zone|Bay_Island",
+        "Icon": "PlasmifiedRod"
+      }
+    ],
+    "MapUnlock": "HasBlueIslandMap"
+  },
+  {
+    "Pins": [
+      {
+        "Type": "Map",
+        "X": -972.1924,
+        "Y": -2.29541063,
+        "Ability": 0,
+        "GetBool": "pdb|visitedKelpCaves",
+        "Extra": "zone|Kelp_Forest"
+      },
+      {
+        "Type": "Cylinder",
+        "X": -959.3749,
+        "Y": -2.69122076,
+        "Ability": 0,
+        "GetBool": "Psalm Cylinder Bay Kelp Caves",
+        "Extra": "zone|Kelp_Forest"
+      },
+      {
+        "Type": "BlueTool",
+        "X": -963.985046,
+        "Y": -5.50108671,
+        "Ability": 0,
+        "GetBool": "Deep Pearl",
+        "Extra": "zone|Kelp_Forest"
+      }
+    ],
+    "MapUnlock": "HasBayKelpForestMap"
+  },
+  {
+    "Pins": [
+      {
+        "Type": "Map",
+        "X": -964.024,
+        "Y": 2.30742741,
+        "Ability": 0,
+        "GetBool": "pdb|visitedBayShip",
+        "Extra": "zone|Galleon"
+      }
+    ],
+    "MapUnlock": "HasBayGalleonMap"
+  },
+  {
+    "Pins": [
+      {
+        "Type": "Map",
+        "X": -965.076355,
+        "Y": 2.50248146,
+        "Ability": 0,
+        "GetBool": "pdb|visitedBayFort"
+      },
+      {
+        "Type": "Seafarer",
+        "X": -964.6209,
+        "Y": 5.77944,
+        "Ability": 0,
+        "GetBool": "Seafarer",
+        "Extra": "zone|Bay_Fort"
+      },
+      {
+        "Type": "MemoryLocket",
+        "X": -963.515137,
+        "Y": 0.7344904,
+        "Ability": 0,
+        "GetBool": "Bay_Fort_Sub|BayFortMemoryLocket",
+        "Extra": "zone|Bay_Fort"
+      },
+      {
+        "Type": "BoneScroll",
+        "X": -963.5927,
+        "Y": 1.43693542,
+        "Ability": 0,
+        "GetBool": "Bone Record Bay Fort",
+        "Extra": "zone|Bay_Fort"
+      }
+    ],
+    "MapUnlock": "HasBayFortMap"
   }
 ]

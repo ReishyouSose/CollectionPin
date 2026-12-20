@@ -1,22 +1,52 @@
-﻿using HarmonyLib;
-using System.Collections.Generic;
+﻿using CollectionPin.Scripts;
+using HarmonyLib;
 using UnityEngine;
 
 namespace CollectionPin.Patchs
 {
-    [HarmonyPatch(typeof(ToolItemManager))]
-    public static class ToolItemManagerPatch
+    [HarmonyPatch(typeof(ToolItem))]
+    public static class ToolItemPatch
     {
-
-        [HarmonyPatch(nameof(ToolItemManager.SetEquippedTools))]
+        [HarmonyPatch(nameof(ToolItem.Unlock))]
         [HarmonyPrefix]
-        private static void SetEquippedTools(string crestId, List<string> equippedTools)
+        private static void Unlock(ToolItem __instance, out bool __state)
         {
-            if (string.IsNullOrEmpty(crestId))
+            __state = __instance.IsUnlocked;
+        }
+
+        [HarmonyPatch(nameof(ToolItem.Unlock))]
+        [HarmonyPostfix]
+        private static void Unlock(ToolItem __instance, bool __state)
+        {
+            if (__state || !__instance.IsUnlocked)
                 return;
-            if (PlayerData.instance.ToolEquips.GetData(crestId).IsUnlocked)
+
+            if (ModConfig.Ins.DebugMode.Value)
+                Debug.Log("Unlock tool: " + __instance.name);
+            CollectionPinManager.RefreshVisiblePins();
+        }
+    }
+
+    [HarmonyPatch(typeof(ToolCrest))]
+    public static class ToolCrestPatch
+    {
+        [HarmonyPatch(nameof(ToolCrest.Unlock))]
+        [HarmonyPrefix]
+        private static void Unlock(ToolCrest __instance, out bool __state)
+        {
+            __state = __instance.IsUnlocked;
+        }
+
+        [HarmonyPatch(nameof(ToolCrest.Unlock))]
+        [HarmonyPostfix]
+        private static void Unlock(ToolCrest __instance, bool __state)
+        {
+            if (__state || !__instance.IsUnlocked)
                 return;
-            Debug.Log("Unlock Crest: " + crestId);
+
+            if (ModConfig.Ins.DebugMode.Value)
+                Debug.Log("Unlock crest: " + __instance.name);
+            CollectionPinManager.RefreshVisiblePins();
         }
     }
 }

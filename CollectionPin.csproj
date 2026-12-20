@@ -19,7 +19,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="assets\Sprite.png;assets\Container.png;assets\CollectionInfo.json;assets\ContainerInfo.json">
+    <!-- 只复制图片；CollectionInfo / ContainerInfo 是玩家采集数据，构建不得覆盖 -->
+    <None Update="assets\Pin.png;assets\Container.png;assets\Tool.png;assets\Fish.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>
@@ -90,11 +91,20 @@
       Condition="Exists('$(TargetDir)$(TargetName).pdb')"
       SkipUnchangedFiles="true" />
     <ItemGroup>
-      <RuntimeAsset Include="$(TargetDir)assets\Sprite.png" />
+      <RuntimeAsset Include="$(TargetDir)assets\Pin.png" />
       <RuntimeAsset Include="$(TargetDir)assets\Container.png" />
-      <RuntimeAsset Include="$(TargetDir)assets\CollectionInfo.json" />
-      <RuntimeAsset Include="$(TargetDir)assets\ContainerInfo.json" />
+      <RuntimeAsset Include="$(TargetDir)assets\Tool.png" />
+      <RuntimeAsset Include="$(TargetDir)assets\Fish.png" />
     </ItemGroup>
+    <!-- 数据 JSON 首次安装时补一份，已存在则绝不覆盖玩家数据 -->
+    <Copy
+      SourceFiles="assets\CollectionInfo.json;assets\ContainerInfo.json"
+      DestinationFolder="$(BepInExResourcePath)"
+      Condition="!Exists('$(BepInExResourcePath)\CollectionInfo.json')" />
+    <Copy
+      SourceFiles="assets\ContainerInfo.json"
+      DestinationFolder="$(BepInExResourcePath)"
+      Condition="!Exists('$(BepInExResourcePath)\ContainerInfo.json')" />
     <Copy
       SourceFiles="@(RuntimeAsset)"
       DestinationFolder="$(BepInExResourcePath)"
