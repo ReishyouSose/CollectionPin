@@ -14,9 +14,13 @@ namespace CollectionPin.Scripts.DataStruct
         public int Ability { get; set; }
         public string GetBool { get; set; } = string.Empty;
 
-        /// <summary>额外条件，如 "zone|Bay_Island_Twins"；null 时不写进 JSON</summary>
+        /// <summary>额外条件；zone 归属使用独立的 Zone 字段</summary>
         [JsonProperty("Extra", NullValueHandling = NullValueHandling.Ignore)]
         public string? Extra { get; set; }
+
+        /// <summary>点位所属的岛屿地图；为空表示不限制岛屿</summary>
+        [JsonProperty("Zone", NullValueHandling = NullValueHandling.Ignore)]
+        public string? Zone { get; set; }
 
         /// <summary>
         /// 图标覆盖：

@@ -9,8 +9,7 @@ namespace CollectionPin.Scripts.MonoBehaviours
         public AbilityType Ability { get; private set; }
         public string MapUnlock { get; private set; } = string.Empty;
         public int DataIndex { get; private set; }
-
-
+        public int? Order { get; private set; }
         public void Initialize(CollectionPinData data, string mapUnlock)
         {
             Pin = CollectionPinManager.Ins.ResolvePinType(data.PinType);
@@ -18,6 +17,7 @@ namespace CollectionPin.Scripts.MonoBehaviours
             Ability = (AbilityType)data.Ability;
             GetBool = data.GetBool;
             MapUnlock = mapUnlock;
+            SetZone(data.Zone);
             DataIndex = data.Index;
             ExtraCondition = AnalysisExtra(data.Extra);
             AnalysisData();
@@ -25,17 +25,22 @@ namespace CollectionPin.Scripts.MonoBehaviours
 
         public bool IsMatch(string key, string id) => key == Key && id == ID;
 
-        public override void CheckActive(string map)
+        public void CheckActive(string map)
         {
-            gameObject.SetActive(ShouldShow(map) == true);
+            gameObject.SetActive(ShouldShow(map));
         }
 
-        public bool? ShouldShow(string map)
+        public bool ShouldShow(string map)
         {
-            if (Collected)
-                return null;
-
             var config = ModConfig.Ins;
+
+            // Zone ownership is applied before preview. Preview only changes
+            // collected/hidden visibility and must not cross island boundaries.
+            if (!IsOnDisplayedIsland())
+                return false;
+
+            if (CollectionPinManager.Ins.PreviewAllPins)
+                return true;
 
             if (config.PinsFilter.TryGetValue(Pin, out var entry) && !entry.Value)
                 return false;
@@ -44,10 +49,6 @@ namespace CollectionPin.Scripts.MonoBehaviours
 
             // 只显示当前这张地图对应的组
             if (!string.IsNullOrEmpty(map) && MapUnlock != map)
-                return false;
-
-            // 显示哪张地图完全跟随游戏：游戏在岛上就只显示该岛地图，否则关掉所有岛屿地图块。
-            if (!IsOnDisplayedIsland())
                 return false;
 
             // DebugMode 强制显示只针对「没填 GetBool」的裸点，本地点位硬条件已经在上面拦过
@@ -66,7 +67,7 @@ namespace CollectionPin.Scripts.MonoBehaviours
                 if (isMapUnlock)
                 {
                     Collected = true;
-                    return null;
+                    return false;
                 }
                 return true;
             }
@@ -95,11 +96,11 @@ namespace CollectionPin.Scripts.MonoBehaviours
             if (isContainerPin && !string.IsNullOrEmpty(ID) && !pd.GetBool(ID))
                 return false;
 
-            if (CollectedCheck(pd))
+            if (Collected || CollectedCheck(pd))
             {
                 if (!isContainerPin)
                     Collected = true;
-                return null;
+                return false;
             }
             return true;
         }

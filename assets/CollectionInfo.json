@@ -750,18 +750,18 @@
         "GetBool": "pdb|HasSlabKeyC"
       },
       {
-        "Type": "BlueTool",
-        "X": -980.8131,
-        "Y": 8.135084,
-        "Ability": 0,
-        "GetBool": "Maggot Charm"
-      },
-      {
         "Type": "WhiteTool",
         "X": -989.9114,
         "Y": 0.6786413,
         "Ability": 0,
         "GetBool": "pdb|hasParry"
+      },
+      {
+        "Type": "BlueTool",
+        "X": -980.8131,
+        "Y": 8.135084,
+        "Ability": 0,
+        "GetBool": "Maggot Charm"
       },
       {
         "Type": "BlueTool",
@@ -1814,11 +1814,27 @@
       },
       {
         "Type": "Container",
-        "Icon": "Sea",
         "X": -973.039368,
         "Y": 0.9544468,
         "Ability": 0,
-        "GetBool": "Sea"
+        "GetBool": "Sea",
+        "Icon": "Sea"
+      },
+      {
+        "Type": "Shell",
+        "X": -975.727539,
+        "Y": 0.646979332,
+        "Ability": 0,
+        "GetBool": "pdb|BoatbugGaveGameReward",
+        "Extra": "pdb|BoatbugReturned"
+      },
+      {
+        "Type": "Banner",
+        "X": -976.3097,
+        "Y": 0.6581631,
+        "Ability": 0,
+        "GetBool": "pdb|bayTownGreeter_gaveFlag",
+        "Extra": "bayPeace"
       }
     ],
     "MapUnlock": "HasBayTownMap"
@@ -1831,7 +1847,7 @@
         "Y": 1.42698479,
         "Ability": 0,
         "GetBool": "Bay_Island_Twins",
-        "Extra": "zone|Bay_Island_Twins"
+        "Zone": "Bay_Island_Twins"
       },
       {
         "Type": "Bait",
@@ -1839,15 +1855,15 @@
         "Y": 0.68021965,
         "Ability": 0,
         "GetBool": "Bay_Island_Clam",
-        "Extra": "zone|Bay_Island_Clam"
+        "Zone": "Bay_Island_Clam"
       },
       {
         "Type": "Bait",
         "X": -966.8864,
         "Y": 0.6756239,
         "Ability": 0,
-        "GetBool": "Bay_Island_Test",
-        "Extra": "zone|Bay_Island_Test"
+        "GetBool": "Bay_Island_Test|Collectable Item Pickup Fishing Hook",
+        "Zone": "Bay_Island_Test"
       },
       {
         "Type": "Container",
@@ -1855,7 +1871,7 @@
         "Y": 1.24640274,
         "Ability": 0,
         "GetBool": "Fish_Quest",
-        "Extra": "zone|Bay_Mansion"
+        "Zone": "Bay_Mansion"
       },
       {
         "Type": "ChoralCommandment",
@@ -1863,7 +1879,7 @@
         "Y": -0.0258769989,
         "Ability": 0,
         "GetBool": "Seal Chit Bay Mansion Basement",
-        "Extra": "zone|Bay_Mansion"
+        "Zone": "Bay_Mansion"
       },
       {
         "Type": "Brig",
@@ -1871,7 +1887,8 @@
         "Y": 0.650099754,
         "Ability": 0,
         "GetBool": "Bay_Island_Test|Collectable Item Pickup Brig Key",
-        "Extra": "zone|Bay_Island_Test"
+        "Extra": "pdb|tavernLookout_airshipConvo",
+        "Zone": "Bay_Island_Test"
       },
       {
         "Type": "LocketLure",
@@ -1879,7 +1896,7 @@
         "Y": 1.95960617,
         "Ability": 0,
         "GetBool": "pdb|HasLocketLure",
-        "Extra": "zone|Bay_Mansion"
+        "Zone": "Bay_Mansion"
       },
       {
         "Type": "NewIsland",
@@ -1887,7 +1904,7 @@
         "Y": 3.5499506,
         "Ability": 0,
         "GetBool": "pdb|DiscoveredLocation_Blue",
-        "Extra": "zone|Bay_Island_Clam"
+        "Zone": "Bay_Island_Clam"
       },
       {
         "Type": "NewIsland",
@@ -1895,7 +1912,60 @@
         "Y": 2.29097366,
         "Ability": 0,
         "GetBool": "pdb|DiscoveredLocation_Reef",
-        "Extra": "zone|Bay_Island_Twins"
+        "Zone": "Bay_Island_Twins"
+      },
+      {
+        "Type": "NewIsland",
+        "X": -962.6217,
+        "Y": 0.7903757,
+        "Ability": 0,
+        "GetBool": "qst|Bay Crest Pt2|0",
+        "Zone": "Bay_Island_Test"
+      },
+      {
+        "Type": "NewIsland",
+        "X": -966.765137,
+        "Y": 1.4173193,
+        "Ability": 0,
+        "GetBool": "pbd|DiscoveredLocation_Fort",
+        "Extra": "qst|Bay Crest Pt2|1",
+        "Zone": "Bay_Island_Test"
+      },
+      {
+        "Type": "NewIsland",
+        "X": -965.269,
+        "Y": 1.02714348,
+        "Ability": 0,
+        "GetBool": "pbd|DiscoveredLocation_Fort",
+        "Extra": "qst|Bay Crest Pt2|1",
+        "Zone": "Bay_Island_Test"
+      },
+      {
+        "Type": "NewIsland",
+        "X": -963.0898,
+        "Y": 1.28893375,
+        "Ability": 0,
+        "GetBool": "pbd|DiscoveredLocation_Fort",
+        "Extra": "qst|Bay Crest Pt2|1",
+        "Zone": "Bay_Island_Test"
+      },
+      {
+        "Type": "NewIsland",
+        "X": -959.8322,
+        "Y": 0.7210789,
+        "Ability": 0,
+        "GetBool": "pbd|DiscoveredLocation_Fort",
+        "Extra": "qst|Bay Crest Pt2|1",
+        "Zone": "Bay_Island_Test"
+      },
+      {
+        "Type": "Brig",
+        "X": -967.2113,
+        "Y": 1.85924721,
+        "Ability": 0,
+        "GetBool": "pdb|tavernLookout_airshipConvo",
+        "Extra": "airshipFallDown",
+        "Zone": "Bay_Island_Tavern"
       }
     ],
     "MapUnlock": "HasBaySeaMap"
@@ -1908,7 +1978,7 @@
         "Y": 2.82864475,
         "Ability": 0,
         "GetBool": "pdb|visitedBayBlueIsland",
-        "Extra": "zone|Bay_Island"
+        "Zone": "Bay_Island"
       },
       {
         "Type": "Searcher",
@@ -1916,23 +1986,16 @@
         "Y": 2.85477066,
         "Ability": 0,
         "GetBool": "Bay_Island_Lab",
-        "Extra": "zone|Bay_Island"
-      },
-      {
-        "Type": "RedTool",
-        "X": -963.180969,
-        "Y": 2.52452374,
-        "Ability": 0,
-        "GetBool": "Dustpilo",
-        "Extra": "zone|Bay_Island"
+        "Zone": "Bay_Island"
       },
       {
         "Type": "Container",
         "X": -968.391541,
         "Y": 0.58840847,
         "Ability": 0,
-        "GetBool": "Bay_Island_Fish",
-        "Extra": "zone|Bay_Island",
+        "GetBool": "Fish_Bay_Island",
+        "Extra": "tool|Linecaster",
+        "Zone": "Bay_Island",
         "Icon": "PlasmifiedRod"
       }
     ],
@@ -1946,23 +2009,35 @@
         "Y": -2.29541063,
         "Ability": 0,
         "GetBool": "pdb|visitedKelpCaves",
-        "Extra": "zone|Kelp_Forest"
+        "Zone": "Kelp_Forest"
       },
       {
-        "Type": "Cylinder",
+        "Type": "Container",
         "X": -959.3749,
         "Y": -2.69122076,
         "Ability": 0,
-        "GetBool": "Psalm Cylinder Bay Kelp Caves",
-        "Extra": "zone|Kelp_Forest"
+        "GetBool": "Fish_Kelp_Right",
+        "Extra": "tool|Linecaster",
+        "Zone": "Kelp_Forest",
+        "Icon": "NormalRod"
       },
       {
-        "Type": "BlueTool",
+        "Type": "Container",
         "X": -963.985046,
         "Y": -5.50108671,
         "Ability": 0,
-        "GetBool": "Deep Pearl",
-        "Extra": "zone|Kelp_Forest"
+        "GetBool": "Fish_Kelp_Bottom",
+        "Extra": "tool|Linecaster",
+        "Zone": "Kelp_Forest",
+        "Icon": "PlasmifiedRod"
+      },
+      {
+        "Type": "Magnet",
+        "X": -955.5916,
+        "Y": 0.015460968,
+        "Ability": 0,
+        "GetBool": "Bay_Cave_11|Pickup",
+        "Zone": "Kelp_Forest"
       }
     ],
     "MapUnlock": "HasBayKelpForestMap"
@@ -1975,7 +2050,7 @@
         "Y": 2.30742741,
         "Ability": 0,
         "GetBool": "pdb|visitedBayShip",
-        "Extra": "zone|Galleon"
+        "Zone": "Galleon"
       }
     ],
     "MapUnlock": "HasBayGalleonMap"
@@ -1987,15 +2062,16 @@
         "X": -965.076355,
         "Y": 2.50248146,
         "Ability": 0,
-        "GetBool": "pdb|visitedBayFort"
+        "GetBool": "pdb|visitedBayFort",
+        "Zone": "Bay_Fort"
       },
       {
         "Type": "Seafarer",
-        "X": -964.6209,
-        "Y": 5.77944,
+        "X": -964.8639,
+        "Y": 5.843025,
         "Ability": 0,
         "GetBool": "Seafarer",
-        "Extra": "zone|Bay_Fort"
+        "Zone": "Bay_Fort"
       },
       {
         "Type": "MemoryLocket",
@@ -2003,7 +2079,8 @@
         "Y": 0.7344904,
         "Ability": 0,
         "GetBool": "Bay_Fort_Sub|BayFortMemoryLocket",
-        "Extra": "zone|Bay_Fort"
+        "Extra": "pdb|DiscoveredLocation_Armada|false",
+        "Zone": "Bay_Fort"
       },
       {
         "Type": "BoneScroll",
@@ -2011,7 +2088,41 @@
         "Y": 1.43693542,
         "Ability": 0,
         "GetBool": "Bone Record Bay Fort",
-        "Extra": "zone|Bay_Fort"
+        "Zone": "Bay_Fort"
+      },
+      {
+        "Type": "RedTool",
+        "X": -963.182739,
+        "Y": 2.528388,
+        "Ability": 0,
+        "GetBool": "Dustpilo",
+        "Zone": "Bay_Fort"
+      },
+      {
+        "Type": "NewIsland",
+        "X": -965.932251,
+        "Y": 5.242505,
+        "Ability": 0,
+        "GetBool": "pdb|DiscoveredLocation_DeepCave",
+        "Extra": "pdb|defeatedBayTownAssault",
+        "Zone": "Bay_Fort"
+      },
+      {
+        "Type": "NewIsland",
+        "X": -965.687439,
+        "Y": 6.85386658,
+        "Ability": 0,
+        "GetBool": "pdb|DiscoveredLocation_Mansion",
+        "Zone": "Bay_Fort"
+      },
+      {
+        "Type": "MemoryLocket",
+        "X": -965.161,
+        "Y": 0.7222643,
+        "Ability": 0,
+        "GetBool": "Bay_Fort_Sub|BayFortMemoryLocket",
+        "Extra": "pdb|DiscoveredLocation_Armada",
+        "Zone": "Bay_Fort"
       }
     ],
     "MapUnlock": "HasBayFortMap"

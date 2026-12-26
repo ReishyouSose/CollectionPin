@@ -15,6 +15,7 @@ namespace CollectionPin.Scripts
         public ConfigEntry<bool> ExtraLock;
         public ConfigEntry<bool> ToolExplicit;
         public ConfigEntry<bool> FishExplicit;
+        public ConfigEntry<bool> PinsAbovePlayer;
         public Dictionary<PinType, ConfigEntry<bool>> PinsFilter;
         public ModConfig(ConfigFile file)
         {
@@ -28,6 +29,8 @@ namespace CollectionPin.Scripts
             ExtraLock = file.Bind("Lock", "Extra", true, "Hide when extra conditions not met\n额外条件不满足时隐藏");
             ToolExplicit = file.Bind("Explicit", "Tool", false, "Show explicit tool details\n显示具体工具贴图");
             FishExplicit = file.Bind("Explicit", "Fish", false, "Show explicit fish details\n显示具体鱼类贴图");
+            PinsAbovePlayer = file.Bind("General", "PinsAbovePlayer", true,
+                "图钉与地图上的玩家头像重叠时，优先显示收集钉及其容器。下次开图生效。\nDraw collection pins and their containers above the player marker. Applies when opening the map.");
             PinsFilter = new Dictionary<PinType, ConfigEntry<bool>>();
             var dict = new Dictionary<string, ConfigEntry<bool>>();
             foreach (var pin in Enum.GetValues(typeof(PinType)))

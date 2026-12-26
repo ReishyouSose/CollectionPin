@@ -10,9 +10,26 @@ namespace CollectionPin.Scripts
     {
         public const string Guid = "Reits.CollectionPin";
         public const string Version = "1.0.3.3";
+        internal static BepInEx.Logging.ManualLogSource DebugLog { get; private set; } = null!;
+
+        private void Update()
+        {
+            var manager = CollectionPinManager.Ins;
+            if (manager == null || manager._gameMap == null)
+                return;
+
+            if (ModConfig.Ins.DebugMode.Value && Input.GetKey(KeyCode.LeftControl)
+                && Input.GetKey(KeyCode.LeftShift) && Input.GetKeyDown(KeyCode.F9))
+            {
+                manager.SetPinPreview(!manager.PreviewAllPins);
+                return;
+            }
+
+        }
         public void Awake()
         {
             ModConfig.Create(Config);
+            DebugLog = Logger;
 
             // 逐类打补丁：某个补丁匹配不上时只让那一个失效并记日志，
             // 不至于像 PatchAll 那样整包抛出、把剩下的补丁也全带掉

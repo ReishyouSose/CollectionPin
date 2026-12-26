@@ -19,6 +19,7 @@
         LavaRod,
         PlasmifiedRod,
         Sea,//需要出海的收集统一放这
+        OrderMark,//光标,用于标记顺序
 
         RedTool = 18,
         BlueTool,//19
@@ -34,6 +35,7 @@
         Bait,//斯奎布拟饵,
         Egg,//格罗尔蛋,
         Fish,//钓鱼 存档中是Reelbug开头的
+        Magnet,//磁石
 
         CogHeartPart = 36,//机心部件
         CogHeart,
@@ -63,8 +65,8 @@
         Doctor,//散茧魂渊钥匙
         Architect,//建筑师
         Searcher,//研究者钥匙
-        Brig,
-        Bedroom,
+        Bedroom,//庄园寝室
+        Brig,//劫掠者牢房
 
         SimpleKey = 72,
         PlasmiumGland,//生质液腺

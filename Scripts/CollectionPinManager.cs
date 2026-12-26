@@ -20,7 +20,7 @@ namespace CollectionPin.Scripts
         public Dictionary<string, CollectionPinList> collectionPins = null!;
         public Dictionary<string, ContainerPinsList> containerPins = null!;
         public Dictionary<MapZone, string> zoneToMap = null!;
-        public Transform collectionTransform = null!;
+        public Transform pinLayer = null!;
         public GameObject pinTemplate = null!;
         public Sprite[] sprites = null!;
         public Sprite[] tools = null!;
@@ -31,15 +31,23 @@ namespace CollectionPin.Scripts
         public int counter;
         public CollectionPinData? copy;
 
-        /// <summary>Icon 为 Sea 的容器：内容由所有岛屿点位动态汇总，不需要 JSON 容器数据</summary>
-        private readonly List<SeaContainer> seaContainers = new List<SeaContainer>();
-        private sealed class SeaContainer
+        private string activeMapUnlock = string.Empty;
+        private MapZone lastMapZone = MapZone.NONE;
+        internal bool PreviewAllPins { get; private set; }
+        private Vector2 oldPos;
+        private ContainerPinsList seaPins;
+        private void RebuildLayer()
         {
-            public CollectionPinController Pin = null!;
-            public PinContainer Holder = null!;
+            foreach (Transform t in pinLayer)
+                UObj.Destroy(t.gameObject);
         }
 
-        private string activeMapUnlock = string.Empty;
+        internal void SetPinPreview(bool enabled)
+        {
+            PreviewAllPins = enabled;
+            CheckPinActive(lastMapZone);
+            CollectionPin.DebugLog.LogInfo("[Debug] 全部图钉预览：" + (enabled ? "开启" : "关闭"));
+        }
         internal const string ZoneKeyPrefix = "CollectionPin.Zone.";
 
         /// <summary>解析失败/越界的类型统一收敛到这里（PinType.Unknown，目前 9 号格）</summary>
@@ -68,10 +76,9 @@ namespace CollectionPin.Scripts
             assetPath = Path.Combine(location, "assets");
 
             var map = gameMap.fleaPinParents[0];
-            var top = map.transform.parent;
-            collectionTransform = new GameObject().transform;
-            collectionTransform.SetParent(top);
-            collectionTransform.name = "CollectionPin";
+            pinLayer = new GameObject("CollectionPin").transform;
+            pinLayer.SetParent(map.transform.parent);
+            RebuildLayer();
             pinTemplate = map.GetChild(0).gameObject;//component Mappin SpriteRender
 
             // 图集按 180px 方格切分，行列数跟随图片尺寸：图片顶部最左那格是 0 号，
@@ -100,7 +107,7 @@ namespace CollectionPin.Scripts
             fishs = SplitTex("Fish");
             var bgTex = new Texture2D(2, 2) { name = "CollectionPin_Container" };
             bgTex.LoadImage(File.ReadAllBytes(Path.Combine(assetPath, "Container.png")));
-            bg = Sprite.Create(bgTex, new Rect(0, 0, 260, 260), new Vector2(0, 1), 100, 0,
+            bg = Sprite.Create(bgTex, new Rect(0, 0, 260, 260), new Vector2(0, 1f), 100, 0,
                 SpriteMeshType.FullRect, new Vector4(40, 40, 40, 40));
             zoneToMap = new Dictionary<MapZone, string>()
             {
@@ -157,16 +164,20 @@ namespace CollectionPin.Scripts
         }
         public void CheckPinActive(MapZone zone)
         {
+            lastMapZone = zone;
             ResolveDisplayContext(zone);
 
-            foreach (Transform trans in collectionTransform)
+            foreach (Transform trans in pinLayer)
             {
                 if (trans.TryGetComponent<CollectionPinController>(out var pin))
                     pin.CheckActive(activeMapUnlock);
                 if (trans.TryGetComponent<PinContainer>(out var container))
                     container.Container.SetActive(false);
             }
+            if (PreviewAllPins && ModConfig.Ins.DebugMode.Value)
+                CollectionPin.DebugLog.LogInfo($"[Preview] map={activeMapUnlock} island={CurrentIsland}");
         }
+
 
         /// <summary>
         /// 算出「游戏此刻正在显示哪张地图」：当前岛名 + 对应的地图组。
@@ -180,7 +191,10 @@ namespace CollectionPin.Scripts
             string island = string.Empty;
             try
             {
-                if (_gameMap != null && _gameMap.IsOnIslandMap(out var group) && group != null)
+                // Identify the island from the current scene even when its map has
+                // not been purchased. Preview mode may show pins on an unbought
+                // map, and zone filtering still needs the scene's real island.
+                if (_gameMap != null && _gameMap.IsOnIslandMap(out var group, false, out _) && group != null)
                     island = group.name;
             }
             catch (Exception)
@@ -285,30 +299,13 @@ namespace CollectionPin.Scripts
             }
         }
 
-        internal static void RefreshVisiblePins()
-        {
-            if (Ins == null || Ins.collectionTransform == null)
-                return;
-
-            // 玩家可能已经换了场景/岛屿，重新同步一次显示上下文再用
-            Ins.ResolveDisplayContext(Ins._gameMap != null ? Ins._gameMap.GetCurrentMapZone() : MapZone.NONE);
-            foreach (Transform trans in Ins.collectionTransform)
-            {
-                if (trans.TryGetComponent<CollectionPinController>(out var pin))
-                    pin.CheckActive(Ins.activeMapUnlock);
-                // 容器框没有 controller，刷新时只能在这里兜底收起
-                if (trans.TryGetComponent<PinContainer>(out var container))
-                    container.Container.SetActive(false);
-            }
-        }
-
         public void HandleInput(bool placeMode, Transform pointer)
         {
             if (placeMode && Input.GetKeyDown(KeyCode.Delete))
             {
                 var pos = pointer.position;
                 var v2 = new Vector2(pos.x, pos.y);
-                foreach (Transform trans in collectionTransform)
+                foreach (Transform trans in pinLayer)
                 {
                     if (!trans.TryGetComponent<CollectionPinController>(out var data))
                         continue;
@@ -350,13 +347,7 @@ namespace CollectionPin.Scripts
                 if (alt)
                 {
                     // 先真正移除旧的图钉和容器框，否则重新加载后旧容器仍挂在场景里、把新的盖住。
-                    // DetachChildren 之后 collectionTransform 已为空，只能倒序销毁脱离出去的旧对象
-                    for (int i = collectionTransform.childCount - 1; i >= 0; i--)
-                    {
-                        var child = collectionTransform.GetChild(i);
-                        child.SetParent(null, true);
-                        UObj.DestroyImmediate(child.gameObject);
-                    }
+                    // Destroy the current manual pins and their container frames before rebuilding.
                     ReadJson();
                     Debug.Log("Reload collection");
                     return;
@@ -365,7 +356,7 @@ namespace CollectionPin.Scripts
                 {
                     var copyPos = pointer.position;
                     var v2 = new Vector2(copyPos.x, copyPos.y);
-                    foreach (Transform trans in collectionTransform)
+                    foreach (Transform trans in pinLayer)
                     {
                         if (!trans.TryGetComponent<CollectionPinController>(out var data))
                             continue;
@@ -400,8 +391,7 @@ namespace CollectionPin.Scripts
                 return;
 
 
-            // 岛屿地图各岛坐标互相重叠，只有「当前在哪座岛」能区分它们：
-            // 放进 JSON 的 Extra，加载时自然走 zone 特判，玩家不必手动填
+            // 岛屿地图各岛坐标互相重叠，只有「当前在哪座岛」能区分它们。
             string island = CurrentIslandNameOfPin();
             MapZone mapZone = _gameMap.GetCurrentMapZone();
             string key = GetMapUnlockKey(mapZone, island);
@@ -426,25 +416,21 @@ namespace CollectionPin.Scripts
                 PinType = ToTypeRef(type.Value),
                 Index = Counter
             };
-            if (!string.IsNullOrEmpty(copy.Extra)
-                && copy.Extra.StartsWith("zone|", StringComparison.OrdinalIgnoreCase))
+            if (!string.IsNullOrEmpty(copy.Zone))
             {
                 // 复制来的点要跟着当前岛走，否则会把上一个岛的归属一起带过来
-                copy.Extra = island.Length == 0 ? null : "zone|" + island;
+                copy.Zone = island.Length == 0 ? null : island;
             }
-            else if (string.IsNullOrEmpty(copy.Extra) && island.Length > 0)
+            else if (island.Length > 0)
             {
-                copy.Extra = "zone|" + island;
+                copy.Zone = island;
             }
-            var local = AddPinToMap(copy, key,
-                new Vector3(placement.x, placement.y, pinTemplate.transform.position.z), false, true);
+            var local = AddPinToMap(copy, key, new Vector3(placement.x, placement.y, pinTemplate.transform.position.z), true);
             copy.X = local.x;
             copy.Y = local.y;
             group.Pins.Add(copy);
-            // 新点若属于岛屿，Sea 容器要跟着补上；顺便让新放的 Sea 容器立刻有内容
-            RefreshSeaContainers();
             Debug.Log($"CollectionPin: {mapZone} → {key}，图钉坐标 ({local.x}, {local.y})" +
-                (string.IsNullOrEmpty(copy.Extra) ? string.Empty : $"，{copy.Extra}"));
+                (string.IsNullOrEmpty(copy.Zone) ? string.Empty : $"，Zone={copy.Zone}"));
             copy = null;
         }
         /// <summary>放置点位时的所属岛名；不在岛上返回空字符串。没解锁地图也要能识别，否则无法在岛上放点</summary>
@@ -465,6 +451,11 @@ namespace CollectionPin.Scripts
             }
         }
 
+        /// <summary>
+        /// Resolve the isolated map group exactly as GameMap.GetSceneInfo does:
+        /// isolated scene objects are direct children of the group. Ancestor
+        /// searches can incorrectly classify Pharloom Bay main-map scenes.
+        /// </summary>
         /// <summary>哪一组地图（PlayerDataBool）覆盖了这座岛；没有则返回空</summary>
         internal string MapUnlockOfIsland(string island, MapZone zone)
         {
@@ -516,8 +507,9 @@ namespace CollectionPin.Scripts
         /// <summary>重新读一遍两份 JSON，并在地图上重建全部图钉</summary>
         private void ReadJson()
         {
-            seaContainers.Clear();
-            string json = File.ReadAllText(Path.Combine(assetPath, "CollectionInfo.json"));
+            RebuildLayer();
+            string collectionPath = Path.Combine(assetPath, "CollectionInfo.json");
+            string json = File.Exists(collectionPath) ? File.ReadAllText(collectionPath) : "[]";
             var pins = JsonConvert.DeserializeObject<List<CollectionPinList>>(json);
             if (pins == null)
             {
@@ -525,7 +517,8 @@ namespace CollectionPin.Scripts
                 //return;
             }
             collectionPins = pins?.ToDictionary(x => x.MapUnlock) ?? new Dictionary<string, CollectionPinList>();
-            json = File.ReadAllText(Path.Combine(assetPath, "ContainerInfo.json"));
+            string containerPath = Path.Combine(assetPath, "ContainerInfo.json");
+            json = File.Exists(containerPath) ? File.ReadAllText(containerPath) : "[]";
             var contaienrs = JsonConvert.DeserializeObject<List<ContainerPinsList>>(json);
             if (contaienrs == null)
             {
@@ -534,17 +527,36 @@ namespace CollectionPin.Scripts
             }
             containerPins = contaienrs?.ToDictionary(x => x.Name) ?? new Dictionary<string, ContainerPinsList>();
             float z = pinTemplate.transform.position.z;
+            seaPins = new ContainerPinsList() { Name = "Sea" };
+            var seaPinList = seaPins.Pins = new List<ContainerPinData>();
+            CollectionPinData? seaData = null;
             foreach (var (mapUnlock, zonePin) in collectionPins)
             {
                 foreach (var pin in zonePin.Pins)
                 {
+                    if (pin.GetBool == "Sea")
+                    {
+                        seaData = pin;
+                        continue;
+                    }
                     pin.Index = Counter;
-                    AddPinToMap(pin, mapUnlock, new Vector3(pin.X, pin.Y, z), true);
+                    AddPinToMap(pin, mapUnlock, new Vector3(pin.X, pin.Y, z), false);
+                    if (pin.Zone != null)
+                    {
+                        seaPinList.Add(new ContainerPinData()
+                        {
+                            PinType = pin.PinType,
+                            GetBool = pin.GetBool,
+                            Extra = pin.Extra,
+                            Icon = pin.Icon,
+                        });
+                    }
                 }
             }
-
-            // 全部点位都建好后再填 Sea 容器，否则汇总不到排在后面的岛图点位
-            RefreshSeaContainers();
+            if (seaData != null)
+            {
+                AddPinToMap(seaData, zoneToMap[MapZone.PHARLOOM_BAY], new Vector3(seaData.X, seaData.Y, z), false);
+            }
         }
 
         private CollectionPinData? GetData(int index)
@@ -654,134 +666,82 @@ namespace CollectionPin.Scripts
             => Enum.IsDefined(typeof(PinType), type)
                 ? new PinTypeRef { Value = type.ToString() }
                 : new PinTypeRef { Value = ((int)type).ToString(CultureInfo.InvariantCulture) };
-        private Vector3 AddPinToMap(CollectionPinData info, string mapUnlock, Vector3 pos, bool local, bool log = false)
+        private Vector3 AddPinToMap(CollectionPinData info, string mapUnlock, Vector3 pos, bool addAtRuntime)
         {
-            GameObject newPin = UObj.Instantiate(pinTemplate, collectionTransform);
-            UObj.DestroyImmediate(newPin.GetComponent<MapPin>());
-
+            GameObject newPin = New(pinLayer);
             var pin = newPin.AddComponent<CollectionPinController>();
             pin.Initialize(info, mapUnlock);
             newPin.name = pin.Pin.ToString();
 
             var sr = newPin.GetComponent<SpriteRenderer>();
             sr.sprite = GetPinSprite(pin.Pin, pin.Icon);
-
             var transform = newPin.transform;
-            if (local)
-                transform.localPosition = pos;
-            else
+            if (addAtRuntime)
                 transform.position = pos;
+            else
+                transform.localPosition = pos;
+            sr.sortingOrder = 1;
 
             if (pin.Pin == PinType.Container)
             {
-                if (pin.Icon == (int)PinType.Sea)
+                bool hasData = containerPins.TryGetValue(pin.GetBool, out var datas) || containerPins.TryGetValue(pin.Key, out datas);
+                if (info.GetBool == "Sea")
                 {
-                    // Sea 容器：内容由所有岛屿点位汇总，等全部点位建完（RefreshSeaContainers）再填
-                    var holder = newPin.AddComponent<PinContainer>();
-                    seaContainers.Add(new SeaContainer { Pin = pin, Holder = holder });
+                    hasData = true;
+                    datas = seaPins;
                 }
-                else if (containerPins.TryGetValue(pin.Key, out var data))
+                if (hasData)
                 {
-                    var containerPin = newPin.AddComponent<PinContainer>();
+                    newPin.name += datas.Name;
+                    var pinContainer = newPin.AddComponent<PinContainer>();
                     // 容器框只是 pin 层里的一个普通对象，由 PinContainer 拿着引用、按光标距离显隐，
                     // 不挂 CollectionPinController，也不参与 PinType 体系
-                    GameObject container = UObj.Instantiate(pinTemplate, collectionTransform);
-                    UObj.DestroyImmediate(container.GetComponent<MapPin>());
+                    GameObject container = New(newPin.transform);
+                    container.name = "Container";
+                    sr = container.GetComponent<SpriteRenderer>();
+                    sr.sprite = bg;
+                    sr.drawMode = SpriteDrawMode.Sliced;
+                    sr.sortingOrder = 12;
 
-                    var containerSR = container.GetComponent<SpriteRenderer>();
-                    containerSR.sprite = bg;
-                    containerSR.drawMode = SpriteDrawMode.Sliced;
-                    containerSR.sortingOrder++;
-
-                    container.transform.localPosition = pos;
-                    containerPin.SetContainer(data, container);
-
-                    if (data.Hide)
-                        UObj.Destroy(sr);
+                    container.transform.localPosition = Vector3.zero;
+                    container.transform.localScale = Vector3.one * 2;
+                    foreach (var data in datas.Pins)
+                    {
+                        var cPin = New(container.transform);
+                        cPin.SetActive(true);
+                        var cPinData = cPin.AddComponent<ContainerPinController>();
+                        cPinData.Initialize(data);
+                        cPin.name = cPinData.Pin.ToString();
+                        sr = cPin.GetComponent<SpriteRenderer>();
+                        sr.sprite = GetPinSprite(cPinData.Pin, cPinData.Icon);
+                        sr.sortingOrder = 13;
+                    }
+                    pinContainer.SetContainer(datas, container);
                 }
                 else
-                    Debug.Log("Not found quest data " + pin.Key);
+                    Debug.Log("Not found quest data " + pin.GetBool);
             }
             newPin.SetActive(true);
-            if (log)
-                Debug.Log($"{pin} at {transform.localPosition}");
             return transform.localPosition;
         }
 
-        /// <summary>按当前全部点位重新汇总每个 Sea 容器的内容</summary>
-        private void RefreshSeaContainers()
+        public void MatchPickCollectable(PersistentItemData<bool> data)
         {
-            if (seaContainers.Count == 0)
+            if (data == null)
                 return;
-            foreach (var entry in seaContainers)
-                FillSeaContainer(entry);
-        }
 
-        private void FillSeaContainer(SeaContainer entry)
-        {
-            var list = BuildIslandPinList(entry.Pin);
-
-            GameObject container = UObj.Instantiate(pinTemplate, collectionTransform);
-            UObj.DestroyImmediate(container.GetComponent<MapPin>());
-
-            var containerSR = container.GetComponent<SpriteRenderer>();
-            containerSR.sprite = bg;
-            containerSR.drawMode = SpriteDrawMode.Sliced;
-            container.transform.localPosition = entry.Pin.transform.localPosition;
-
-            entry.Holder.SetContainer(list, container);
-        }
-
-        /// <summary>
-        /// Sea 容器的内容：所有带 zone 归属（PinIsland 非空）的岛屿点位。
-        /// 容器点只放容器本身，不展开它的内容；zone 决定的是「在哪张岛图显示」，
-        /// 汇总容器挂在湾镇，原样带过去会导致内容永远不可见，所以不往下传。
-        /// </summary>
-        private ContainerPinsList BuildIslandPinList(CollectionPinController self)
-        {
-            var list = new ContainerPinsList
-            {
-                Name = "Sea",
-                Pins = new List<ContainerPinData>()
-            };
-            foreach (Transform trans in collectionTransform)
-            {
-                if (!trans.TryGetComponent<CollectionPinController>(out var pin))
-                    continue;
-                if (pin == self || string.IsNullOrEmpty(pin.PinIsland))
-                    continue;
-
-                var child = new ContainerPinData
-                {
-                    PinType = ToTypeRef(pin.Pin),
-                    GetBool = pin.GetBool,
-                    Extra = null,
-                    MapUnlock = pin.MapUnlock,
-                };
-                if (pin.Icon != null)
-                    child.Icon = pin.Icon.Value;
-
-                // 岛屿容器只代表容器本身：链接到真实容器，收完了这个图标也消失
-                if (pin.Pin == PinType.Container && trans.TryGetComponent<PinContainer>(out var source))
-                    child.SourceContainer = source;
-
-                list.Pins.Add(child);
-            }
-            return list;
-        }
-
-        public void MatchCollectable(PersistentItemData<bool> data)
-        {
             string key = data.SceneName;
             string id = data.ID;
             if (ModConfig.Ins.DebugMode.Value)
                 Debug.Log($"Try match key: {key} id: {id}");
-            foreach (Transform trans in collectionTransform)
+
+            // Search loaded manual pins so collected locations disappear immediately.
+            foreach (Transform trans in pinLayer)
             {
-                if (!trans.TryGetComponent<CollectionPinController>(out var pin))
+                if (!trans.TryGetComponent<CollectionPinController>(out var pin)
+                    || !pin.IsMatch(key, id))
                     continue;
-                if (!pin.IsMatch(key, id))
-                    continue;
+
                 pin.Collected = true;
                 pin.gameObject.SetActive(false);
                 if (ModConfig.Ins.DebugMode.Value)
@@ -790,7 +750,10 @@ namespace CollectionPin.Scripts
         }
         public void CollideContainerPin(Vector2 pos)
         {
-            foreach (Transform trans in collectionTransform)
+            if (oldPos == pos)
+                return;
+            oldPos = pos;
+            foreach (Transform trans in pinLayer)
             {
                 if (!trans.gameObject.activeInHierarchy)
                     continue;
@@ -800,7 +763,8 @@ namespace CollectionPin.Scripts
                 bool canShow = false;
                 if (Vector2.Distance(trans.position, pos) < 0.3f)
                 {
-                    if (container.Info.Hide)
+                    //这逻辑有些离谱了，最好是能持有那个商店图标的引用吧。
+                    /*if (container.Info.Hide)
                     {
                         bool collide = false;
                         foreach (var pin in UObj.FindObjectsByType<MapPin>(FindObjectsSortMode.None))
@@ -815,23 +779,25 @@ namespace CollectionPin.Scripts
                         }
                         if (!collide)
                             continue;
-                    }
+                    }*/
                     canShow = true;
                 }
-                if (canShow)
-                    container.ShowContainer();
-                else
-                    container.HideContainer();
+                container.ChangeContainerVisible(canShow);
             }
         }
-        public static Vector2 V3toV2(Vector3 v) => new Vector2(v.x, v.y);
         public void HideAllContainers()
         {
-            foreach (Transform trans in collectionTransform)
+            foreach (Transform trans in pinLayer)
             {
                 if (trans.TryGetComponent<PinContainer>(out var pin))
-                    pin.HideContainer();
+                    pin.ChangeContainerVisible(false);
             }
+        }
+        private GameObject New(Transform parent)
+        {
+            var newPin = UObj.Instantiate(pinTemplate, parent);
+            UObj.DestroyImmediate(newPin.GetComponent<MapPin>());
+            return newPin;
         }
     }
 }

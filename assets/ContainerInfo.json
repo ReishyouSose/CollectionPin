@@ -573,6 +573,12 @@
         "Act3": false,
         "GetBool": "Salt Satchel",
         "Extra": null
+      },
+      {
+        "Type": "NewIsland",
+        "Act3": false,
+        "GetBool": "pdb|DiscoveredLocation_Pillars",
+        "Extra": null
       }
     ]
   },
@@ -639,7 +645,7 @@
     ]
   },
   {
-    "Name": "Bay_Island_Fish",
+    "Name": "Fish_Bay_Island",
     "Hide": false,
     "Right": true,
     "Pins": [
@@ -662,6 +668,32 @@
         "Icon": 0,
         "Act3": false,
         "GetBool": "Reelbug XXXX",
+        "Extra": null
+      }
+    ]
+  },
+  {
+    "Name": "Fish_Kelp_Bottom",
+    "Hide": false,
+    "Right": true,
+    "Pins": [
+      {
+        "Type": "BlueTool",
+        "Act3": false,
+        "GetBool": "Deep Pearl",
+        "Extra": null
+      }
+    ]
+  },
+  {
+    "Name": "Fish_Kelp_Right",
+    "Hide": false,
+    "Right": false,
+    "Pins": [
+      {
+        "Type": "Cylinder",
+        "Act3": false,
+        "GetBool": "Psalm Cylinder Bay Kelp Caves",
         "Extra": null
       }
     ]

@@ -14,9 +14,12 @@ namespace CollectionPin.Patchs
         [HarmonyPostfix]
         private static void Update(MapMarkerMenu __instance)
         {
-            if (!ModConfig.Ins.DebugMode.Value)
-                return;
-            CollectionPinManager.Ins.HandleInput(__instance.inPlacementMode, __instance.placementBox.transform);
+            if (ModConfig.Ins.DebugMode.Value)
+                CollectionPinManager.Ins.HandleInput(__instance.inPlacementMode, __instance.placementBox.transform);
+            if (__instance.inPlacementMode)
+                CollectionPinManager.Ins.CollideContainerPin(__instance.placementBox.transform.position);
+            else
+                CollectionPinManager.Ins.HideAllContainers();
         }
 
         [HarmonyPatch(nameof(MapMarkerMenu.Close))]
@@ -44,14 +47,6 @@ namespace CollectionPin.Patchs
             return list;
         }
 
-        [HarmonyPatch(nameof(MapMarkerMenu.PanMap))]
-        [HarmonyPostfix]
-        private static void PanMap_PostFix(MapMarkerMenu __instance, bool __result)
-        {
-            if (!__result)
-                return;
-            CollectionPinManager.Ins.CollideContainerPin(__instance.placementBox.transform.position);
-        }
         private static float LowSpeed(float value)
         {
             if (ModConfig.Ins.DebugMode.Value && Input.GetKey(KeyCode.Keypad0))

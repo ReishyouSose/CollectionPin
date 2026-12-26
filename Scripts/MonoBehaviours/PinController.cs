@@ -37,8 +37,6 @@ namespace CollectionPin.Scripts.MonoBehaviours
                 && string.Equals(PinIsland.Trim(), island.Trim(), StringComparison.OrdinalIgnoreCase);
         }
 
-        public abstract void CheckActive(string currectMap);
-
         public void AnalysisData()
         {
             if (string.IsNullOrEmpty(GetBool))
@@ -55,6 +53,11 @@ namespace CollectionPin.Scripts.MonoBehaviours
                 case "pdb":
                     ValidType = DataValidType.PlayerDataBool;
                     ID = info[1];
+                    break;
+                case "pdi" when info.Length == 3:
+                    ValidType = DataValidType.PlayerDataInt;
+                    Key = info[1];
+                    ID = info[2];
                     break;
                 case "pdi":
                     ValidType = DataValidType.PlayerDataInt;
@@ -134,6 +137,11 @@ namespace CollectionPin.Scripts.MonoBehaviours
                     break;
             }
         }
+
+        protected void SetZone(string? zone)
+        {
+            PinIsland = string.IsNullOrWhiteSpace(zone) ? null : zone.Trim();
+        }
         public bool CollectedCheck(PlayerData pd)
         {
             switch (ValidType)
@@ -163,12 +171,13 @@ namespace CollectionPin.Scripts.MonoBehaviours
                     Debug.Log("Compare char valid failed");
                     break;
                 case DataValidType.Relic:
-                    return pd.Relics.GetData(GetBool).IsCollected;
+                    return pd.Relics.GetData(GetBool.StartsWith("relic|", StringComparison.Ordinal) ? ID : GetBool).IsCollected;
                 case DataValidType.Inv:
                     return pd.Collectables.GetData(ID).Amount > 0;
                 case DataValidType.Tool:
                     var tools = pd.Tools;
-                    var keys = GetBool.Split('|');
+                    var keys = GetBool.StartsWith("tool|", StringComparison.Ordinal)
+                        ? new[] { ID } : GetBool.Split('|');
                     foreach (var key in keys)
                     {
                         if (tools.GetData(key).IsUnlocked)
@@ -204,7 +213,7 @@ namespace CollectionPin.Scripts.MonoBehaviours
                             return true;
                     }
                 case DataValidType.Container:
-                    return TryGetComponent<PinContainer>(out var container) && !container.HasVisiblePins();
+                    return TryGetComponent<PinContainer>(out var container) && !container.Refresh();
                 case DataValidType.Fish:
                     // 钓到过 = 背包里还有，或已提交到渔获板（提交会把鱼取走，Amount 归零）
                     return pd.Collectables.GetData(ID).Amount > 0 || pd.ReelbugsDeposited.GetData(ID).IsDeposited;
@@ -227,6 +236,10 @@ namespace CollectionPin.Scripts.MonoBehaviours
                     return new Func<PlayerData, bool>(pd => pd.BayBoatbugTargetScene != "Bay_01" && !pd.UnlockedBaySubmersible);
                 case "hasBoat":
                     return new Func<PlayerData, bool>(pd => pd.BayBoatbugTargetScene == "Bay_01" || pd.UnlockedBaySubmersible);
+                case "airshipFallDown":
+                    return new Func<PlayerData, bool>(pd => pd.bayPirateBossFinalEncountered && pd.bayHugeGullChasedFromTavern);
+                case "bayPeace":
+                    return new Func<PlayerData, bool>(pd => pd.BoatbugReturned && pd.defeatedBayGull);
             }
 
             if (infos.Length < 2 || string.IsNullOrWhiteSpace(infos[1]))
@@ -290,10 +303,13 @@ namespace CollectionPin.Scripts.MonoBehaviours
                         break;
                     }
                     return new Func<PlayerData, bool>(pd => pd.Collectables.GetData(key).Amount >= value);
-                case "zone":
-                    // 只有玩家身处 key 这座岛时才显示；一座岛的多个场景共用，用于坐标互相重叠的 DLC 岛屿
-                    PinIsland = key;
-                    return null;
+            }
+
+            // 兼容旧版手动目录；新目录把岛屿归属写在 Zone 字段。
+            if (string.Equals(infos[0], "zone", StringComparison.OrdinalIgnoreCase))
+            {
+                SetZone(infos.Length > 1 ? infos[1] : null);
+                return null;
             }
 
             return null;

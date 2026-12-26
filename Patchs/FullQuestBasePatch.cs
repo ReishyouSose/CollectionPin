@@ -23,7 +23,6 @@ namespace CollectionPin.Patchs
 
             if (ModConfig.Ins.DebugMode.Value)
                 Debug.Log("Quest accepted: " + __instance.name);
-            CollectionPinManager.RefreshVisiblePins();
         }
 
         [HarmonyPatch(nameof(FullQuestBase.TryEndQuest))]
@@ -42,7 +41,6 @@ namespace CollectionPin.Patchs
 
             if (ModConfig.Ins.DebugMode.Value)
                 Debug.Log("Quest completed: " + __instance.name);
-            CollectionPinManager.RefreshVisiblePins();
         }
     }
 }

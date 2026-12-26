@@ -44,6 +44,9 @@
     <Reference Include="TeamCherry.Localization">
       <HintPath>$(GameManagedPath)\TeamCherry.Localization.dll</HintPath>
     </Reference>
+    <Reference Include="TeamCherry.SharedUtils">
+      <HintPath>$(GameManagedPath)\TeamCherry.SharedUtils.dll</HintPath>
+    </Reference>
     <Reference Include="TeamCherry.NestedFadeGroup">
       <HintPath>$(GameManagedPath)\TeamCherry.NestedFadeGroup.dll</HintPath>
     </Reference>
@@ -79,7 +82,7 @@
     </Reference>
   </ItemGroup>
 
-  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent" Condition="'$(DeployPlugin)' != 'false'">
     <MakeDir Directories="$(BepInExPluginPath);$(BepInExResourcePath)" />
     <Copy
       SourceFiles="$(TargetPath)"

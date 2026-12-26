@@ -17,10 +17,9 @@ namespace CollectionPin.Patchs
             if (!__instance.TryGetComponent<PersistentBoolItem>(out var item))
                 return;
 
-            var data = item.itemData;
-            if (ModConfig.Ins.DebugMode.Value)
-                Debug.Log($"Pickup {data.SceneName} {data.ID}");
-            CollectionPinManager.Ins.MatchCollectable(item.itemData);
+            // The game saves the persistent bool before EndPickup. Match the
+            // registered pin now so it disappears without waiting for a map refresh.
+            CollectionPinManager.Ins?.MatchPickCollectable(item.ItemData);
         }
     }
 }

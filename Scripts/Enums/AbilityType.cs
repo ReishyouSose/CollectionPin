@@ -11,6 +11,10 @@
         hasNeedolin,//梦钉
         hasHarpoonDash,//飞针
         hasDoubleJump,//二段跳
-        hasSuperJump//超冲
+        hasSuperJump,//超冲
+        hasSilkCharge,//丝线冲刺
+        hasThreadSphere,//丝线球
+        hasNeedleThrow,//丝矛
+        hasSilkBomb//丝弹
     }
 }

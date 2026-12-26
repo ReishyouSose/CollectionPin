@@ -4,12 +4,13 @@ using UnityEngine;
 
 namespace CollectionPin.Scripts.MonoBehaviours
 {
+    [RequireComponent(typeof(SpriteRenderer))]
     public class PinContainer : MonoBehaviour
     {
         public ContainerPinsList Info { get; private set; } = null!;
         public GameObject Container { get; private set; } = null!;
-        private bool needRefresh;
-        private int activeCount;
+        private SpriteRenderer sr;
+        private SpriteRenderer bg;
 
         public bool IsShowing
         {
@@ -18,81 +19,41 @@ namespace CollectionPin.Scripts.MonoBehaviours
         }
         public void SetContainer(ContainerPinsList info, GameObject container)
         {
-            if (Container != null)
+            if (Container)
                 Destroy(Container);
             Container = container;
-            Container.name = "Quest_" + info.Name;
             Container.SetActive(false);
             Info = info;
-            foreach (var pin in Info.Pins)
-            {
-                AddPinToContainer(pin);
-            }
+            sr = GetComponent<SpriteRenderer>();
+            bg = container.GetComponent<SpriteRenderer>();
+            Refresh(true);
         }
-        public bool IsAllCollected()
+        public int GetActivePinCount(bool forceActive = false)
         {
-            activeCount = 0;
-            foreach (Transform trans in Container.transform)
+            if (!Container)
+                return 0;
+            int count = 0;
+            foreach (Transform go in Container.transform)
             {
-                var pin = trans.GetComponent<ContainerPinController>();
-                if (pin == null)
-                    continue;
-                pin.CheckActive(string.Empty);
-                if (pin.gameObject.activeSelf)
+                if (go.TryGetComponent(out ContainerPinController pin))
                 {
-                    activeCount++;
+                    pin.CheckPinActive(forceActive);
+                    if (pin.gameObject.activeSelf)
+                        count++;
                 }
             }
-            needRefresh = true;
-            return activeCount == 0;
+            return count;
         }
-        /// <summary>
-        /// 容器内容判空：只算可见勾选的、还没收集的东西。
-        /// 不碰图钉的显隐状态——IsAllCollected 会把 Collectables 记录成全收集，
-        /// 只做判定时用它会导致之后永远显示不出内容。
-        /// </summary>
-        public bool HasVisiblePins()
+        public bool Refresh(bool forceActive = false)
         {
-            for (int i = 0; i < Container.transform.childCount; i++)
-            {
-                var pin = Container.transform.GetChild(i).GetComponent<ContainerPinController>();
-                if (pin != null && pin.ShouldActive())
-                    return true;
-            }
-            return false;
-        }
-        public void ShowContainer()
-        {
-            if (IsShowing)
-                return;
-
-            // 每次显示前都重新按收集状态刷一遍，避免拿到上次（比如重新加载前）留下的 activeCount
-            int count = 0;
-            for (int i = 0; i < Container.transform.childCount; i++)
-            {
-                var pin = Container.transform.GetChild(i).GetComponent<ContainerPinController>();
-                if (pin == null)
-                    continue;
-                pin.CheckActive(string.Empty);
-                if (pin.gameObject.activeSelf)
-                    count++;
-            }
-            activeCount = count;
-            needRefresh = true;
-
-            Container.transform.localScale = Vector3.one;
-            IsShowing = true;
-            if (!needRefresh)
-                return;
-            needRefresh = false;
-
+            sr.enabled = forceActive || !Info.Hide;
+            int count = GetActivePinCount(forceActive);
+            if (count <= 0)
+                return false;
             int x = -1, y = 0;
             float spacing = 0.85f;
-
             float borderOffset = 0.25f;
-
-            int amount = CalculateItemsPerRow(activeCount);
-
+            int amount = CalculateItemsPerRow(count);
             foreach (Transform trans in Container.transform)
             {
                 if (!trans.gameObject.activeSelf)
@@ -105,50 +66,32 @@ namespace CollectionPin.Scripts.MonoBehaviours
                 }
 
                 // 在border内部开始布局
-                trans.localPosition = new Vector3(
-                    (x + 0.5f) * spacing + borderOffset,
-                    (-y - 0.5f) * spacing - borderOffset,
-                    -0.1f
-                );
-            }
-
-            var sr = Container.GetComponent<SpriteRenderer>();
-            if (activeCount <= 0)
-            {
-                // 全部收齐：不再留一个空框挡在地图上
-                Container.SetActive(false);
-                return;
+                var pos = trans.localPosition;
+                pos.x = (x + 0.5f) * spacing + borderOffset;
+                pos.y = (y + 0.5f) * spacing + borderOffset;
+                pos.y *= -1;
+                trans.localPosition = pos;
             }
 
             borderOffset *= 2f;
-            var size = sr.size = new Vector2(amount * spacing + borderOffset, (y + 1) * spacing + borderOffset);
-
-            var p = transform.localPosition;
-            float xOffset = Info.Right ? 0.5f : (-size.x - 0.5f);
-            Container.transform.localPosition = new Vector3(p.x + xOffset, p.y + size.y / 2f, p.z);
+            var size = bg.size = new Vector2(amount * spacing + borderOffset, (y + 1) * spacing + borderOffset);
+            Container.transform.localPosition = new Vector3(Info.Right ? 0 : (-size.x * 2), size.y, 0);
+            return true;
         }
-        public void HideContainer()
+        public void ChangeContainerVisible(bool show)
         {
-            if (!IsShowing)
-                return;
-            IsShowing = false;
-        }
-        private void AddPinToContainer(ContainerPinData info)
-        {
-            CollectionPinManager manager = CollectionPinManager.Ins;
-            var pinTemplate = manager.pinTemplate;
-            var sprites = manager.sprites;
-            GameObject newPin = Instantiate(pinTemplate, Container.transform);
-            DestroyImmediate(newPin.GetComponent<MapPin>());
-
-            var pin = newPin.AddComponent<ContainerPinController>();
-            pin.Initialize(info);
-            pin.SourceContainer = info.SourceContainer;
-            newPin.name = pin.Pin.ToString();
-
-            var sr = newPin.GetComponent<SpriteRenderer>();
-            sr.sprite = CollectionPinManager.Ins.GetPinSprite(pin.Pin, pin.Icon);
-            sr.sortingOrder += 2;
+            if (show)
+            {
+                if (IsShowing)
+                    return;
+                IsShowing = true;
+            }
+            else
+            {
+                if (!IsShowing)
+                    return;
+                IsShowing = false;
+            }
         }
         public void OnDestroy()
         {

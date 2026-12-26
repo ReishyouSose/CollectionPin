@@ -23,7 +23,6 @@ namespace CollectionPin.Patchs
 
             if (ModConfig.Ins.DebugMode.Value)
                 Debug.Log("Unlock tool: " + toolName);
-            CollectionPinManager.RefreshVisiblePins();
         }
 
         [HarmonyPatch("get_nailDamage")]
@@ -62,7 +61,6 @@ namespace CollectionPin.Patchs
 
             if (ModConfig.Ins.DebugMode.Value)
                 Debug.Log($"PlayerData bool changed: {boolName} = {currentValue} (was {__state})");
-            CollectionPinManager.RefreshVisiblePins();
         }
 
         [HarmonyPatch(nameof(PlayerData.SetInt))]
@@ -82,7 +80,6 @@ namespace CollectionPin.Patchs
 
             if (ModConfig.Ins.DebugMode.Value)
                 Debug.Log($"PlayerData int changed: {intName} = {currentValue} (was {__state})");
-            CollectionPinManager.RefreshVisiblePins();
         }
 
         [HarmonyPatch(nameof(PlayerData.SetFloat))]

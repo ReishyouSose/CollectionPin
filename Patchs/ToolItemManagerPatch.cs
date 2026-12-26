@@ -23,7 +23,6 @@ namespace CollectionPin.Patchs
 
             if (ModConfig.Ins.DebugMode.Value)
                 Debug.Log("Unlock tool: " + __instance.name);
-            CollectionPinManager.RefreshVisiblePins();
         }
     }
 
@@ -46,7 +45,6 @@ namespace CollectionPin.Patchs
 
             if (ModConfig.Ins.DebugMode.Value)
                 Debug.Log("Unlock crest: " + __instance.name);
-            CollectionPinManager.RefreshVisiblePins();
         }
     }
 }

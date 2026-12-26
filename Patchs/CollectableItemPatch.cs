@@ -38,12 +38,10 @@ namespace CollectionPin.Patchs
                     if (obj.ItemData.ID != id)
                         continue;
 
-                    CollectionPinManager.Ins.MatchCollectable(obj.ItemData);
+                    CollectionPinManager.Ins.MatchPickCollectable(obj.ItemData);
                     break;
                 }
             }
-
-            CollectionPinManager.RefreshVisiblePins();
         }
     }
 }

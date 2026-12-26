@@ -2,6 +2,8 @@ using GlobalEnums;
 using HarmonyLib;
 using System;
 using System.Reflection;
+using System.Collections.Generic;
+using System.Reflection.Emit;
 using UnityEngine;
 
 namespace CollectionPin.Patchs
@@ -168,6 +170,63 @@ namespace CollectionPin.Patchs
                 return;
 
             if (gameMap.IsOnIslandMap(out _, false, out _))
+                __result = false;
+        }
+    }
+
+    /// <summary>
+    /// The first map is sold by the mapper.  The base game refuses to open the
+    /// map until PlayerData.HasAnyMap is true, which makes that first map pin
+    /// unreachable.  Keep all normal movement/input restrictions, but remove
+    /// only this inventory gate.
+    /// </summary>
+    [HarmonyPatch]
+    public static class AllowMapWithoutPurchasedMapPatch
+    {
+        private static MethodBase TargetMethod()
+        {
+            return AccessTools.Method(typeof(HeroController), "CanQuickMap", new[] { typeof(bool) });
+        }
+
+        [HarmonyTranspiler]
+        private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+        {
+            var getter = AccessTools.PropertyGetter(typeof(PlayerData), nameof(PlayerData.HasAnyMap));
+            var replacement = AccessTools.Method(typeof(AllowMapWithoutPurchasedMapPatch), nameof(AlwaysTrue));
+            foreach (var instruction in instructions)
+            {
+                if (instruction.Calls(getter))
+                {
+                    // Consume the PlayerData instance already loaded for the getter.
+                    // Mutating the instruction also preserves branch labels and exception blocks.
+                    instruction.opcode = OpCodes.Call;
+                    instruction.operand = replacement;
+                }
+                yield return instruction;
+            }
+        }
+
+        private static bool AlwaysTrue(PlayerData playerData) => true;
+    }
+
+    [HarmonyPatch(typeof(InventoryMapManager), "IsAvailable")]
+    public static class AllowMapInventoryWithoutPurchasedMapPatch
+    {
+        [HarmonyPostfix]
+        private static void Postfix(ref bool __result)
+        {
+            __result = true;
+        }
+    }
+
+    [HarmonyPatch(typeof(InventoryMapManager), "HasNoMap")]
+    public static class AllowMapZoomWithoutPurchasedMapPatch
+    {
+        [HarmonyPostfix]
+        private static void Postfix(ref bool __result, GameMap ___gameMap)
+        {
+            if (___gameMap != null && !___gameMap.IsLostInAbyssPreMap()
+                && !CollectableItemManager.IsInHiddenMode())
                 __result = false;
         }
     }
