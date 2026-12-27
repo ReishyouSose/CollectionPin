@@ -1987,16 +1987,6 @@
         "Ability": 0,
         "GetBool": "Bay_Island_Lab",
         "Zone": "Bay_Island"
-      },
-      {
-        "Type": "Container",
-        "X": -968.391541,
-        "Y": 0.58840847,
-        "Ability": 0,
-        "GetBool": "Fish_Bay_Island",
-        "Extra": "tool|Linecaster",
-        "Zone": "Bay_Island",
-        "Icon": "PlasmifiedRod"
       }
     ],
     "MapUnlock": "HasBlueIslandMap"

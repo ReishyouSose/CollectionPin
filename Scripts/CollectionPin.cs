@@ -9,7 +9,7 @@ namespace CollectionPin.Scripts
     public class CollectionPin : BaseUnityPlugin
     {
         public const string Guid = "Reits.CollectionPin";
-        public const string Version = "1.0.3.3";
+        public const string Version = "1.1.0.1";
         internal static BepInEx.Logging.ManualLogSource DebugLog { get; private set; } = null!;
 
         private void Update()
@@ -19,7 +19,7 @@ namespace CollectionPin.Scripts
                 return;
 
             if (ModConfig.Ins.DebugMode.Value && Input.GetKey(KeyCode.LeftControl)
-                && Input.GetKey(KeyCode.LeftShift) && Input.GetKeyDown(KeyCode.F9))
+                && Input.GetKey(KeyCode.LeftShift) && Input.GetKeyDown(KeyCode.F11))
             {
                 manager.SetPinPreview(!manager.PreviewAllPins);
                 return;

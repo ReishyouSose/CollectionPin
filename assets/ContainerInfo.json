@@ -645,7 +645,7 @@
     ]
   },
   {
-    "Name": "Fish_Bay_Island",
+    "Name": "Fish_BayTown",
     "Hide": false,
     "Right": true,
     "Pins": [
@@ -653,21 +653,7 @@
         "Type": "Fish",
         "Icon": 0,
         "Act3": false,
-        "GetBool": "Reelbug XXXX",
-        "Extra": null
-      },
-      {
-        "Type": "Fish",
-        "Icon": 0,
-        "Act3": false,
-        "GetBool": "Reelbug XXXX",
-        "Extra": null
-      },
-      {
-        "Type": "Fish",
-        "Icon": 0,
-        "Act3": false,
-        "GetBool": "Reelbug XXXX",
+        "GetBool": "Reelbug Sea Crab",
         "Extra": null
       }
     ]

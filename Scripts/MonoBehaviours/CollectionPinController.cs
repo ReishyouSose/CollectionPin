@@ -1,6 +1,7 @@
 ﻿using CollectionPin.Scripts.DataStruct;
 using CollectionPin.Scripts.Enums;
 using System;
+using UnityEngine;
 
 namespace CollectionPin.Scripts.MonoBehaviours
 {
@@ -9,7 +10,7 @@ namespace CollectionPin.Scripts.MonoBehaviours
         public AbilityType Ability { get; private set; }
         public string MapUnlock { get; private set; } = string.Empty;
         public int DataIndex { get; private set; }
-        public int? Order { get; private set; }
+        private SpriteRenderer sr;
         public void Initialize(CollectionPinData data, string mapUnlock)
         {
             Pin = CollectionPinManager.Ins.ResolvePinType(data.PinType);
@@ -21,13 +22,19 @@ namespace CollectionPin.Scripts.MonoBehaviours
             DataIndex = data.Index;
             ExtraCondition = AnalysisExtra(data.Extra);
             AnalysisData();
+            sr = GetComponent<SpriteRenderer>();
         }
 
         public bool IsMatch(string key, string id) => key == Key && id == ID;
 
         public void CheckActive(string map)
         {
-            gameObject.SetActive(ShouldShow(map));
+            bool show = ShouldShow(map);
+            gameObject.SetActive(show);
+            if (show)
+            {
+                sr.sprite = CollectionPinManager.Ins.GetPinSprite(Pin, Icon);
+            }
         }
 
         public bool ShouldShow(string map)

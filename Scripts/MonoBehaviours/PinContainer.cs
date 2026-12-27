@@ -37,7 +37,7 @@ namespace CollectionPin.Scripts.MonoBehaviours
             {
                 if (go.TryGetComponent(out ContainerPinController pin))
                 {
-                    pin.CheckPinActive(forceActive);
+                    pin.CheckActive(forceActive);
                     if (pin.gameObject.activeSelf)
                         count++;
                 }
@@ -75,7 +75,7 @@ namespace CollectionPin.Scripts.MonoBehaviours
 
             borderOffset *= 2f;
             var size = bg.size = new Vector2(amount * spacing + borderOffset, (y + 1) * spacing + borderOffset);
-            Container.transform.localPosition = new Vector3(Info.Right ? 0 : (-size.x * 2), size.y, 0);
+            Container.transform.localPosition = new Vector3(Info.Right ? borderOffset : (-size.x * 2 - borderOffset), size.y, 0);
             return true;
         }
         public void ChangeContainerVisible(bool show)

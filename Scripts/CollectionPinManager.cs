@@ -384,6 +384,17 @@ namespace CollectionPin.Scripts
                     int index = j - 49 + (alt ? 18 : shift ? 9 : 0);
                     // 固定放置Unknown
                     type = UnknownPin;
+                    if (i == 1)
+                    {
+                        type = PinType.Container;
+                        copy ??= new CollectionPinData()
+                        {
+                            PinType = ToTypeRef(type.Value),
+                            Index = Counter,
+                            Icon = ToTypeRef(PinType.NormalRod),
+                            Extra = "qst|Bay Linecaster|2"
+                        };
+                    }
                     break;
                 }
             }

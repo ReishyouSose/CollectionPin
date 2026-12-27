@@ -1,10 +1,12 @@
 ﻿using CollectionPin.Scripts.DataStruct;
+using UnityEngine;
 
 namespace CollectionPin.Scripts.MonoBehaviours
 {
     public class ContainerPinController : PinController
     {
         public bool Act3 { get; private set; }
+        private SpriteRenderer sr;
 
         public void Initialize(ContainerPinData data)
         {
@@ -14,8 +16,16 @@ namespace CollectionPin.Scripts.MonoBehaviours
             GetBool = data.GetBool;
             ExtraCondition = AnalysisExtra(data.Extra);
             AnalysisData();
+            sr = GetComponent<SpriteRenderer>();
         }
-        public void CheckPinActive(bool forceActive) => gameObject.SetActive(ShouldActive(forceActive));
+        public void CheckActive(bool forceActive)
+        {
+            bool show = ShouldActive(forceActive);
+            gameObject.SetActive(show);
+            if (show)
+                sr.sprite = CollectionPinManager.Ins.GetPinSprite(Pin, Icon);
+        }
+
         public bool ShouldActive(bool forceActive)
         {
             var config = ModConfig.Ins;
