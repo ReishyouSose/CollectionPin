@@ -132,6 +132,15 @@
         "Ability": 5,
         "GetBool": "WebShot Weaver|WebShot Forge|WebShot Architect",
         "Extra": "inv|Broken SilkShot|1"
+      },
+      {
+        "Type": "Container",
+        "X": -1015.40393,
+        "Y": 8.712952,
+        "Ability": 0,
+        "GetBool": "Fish_Peak",
+        "Extra": "qst|Bay Linecaster|2",
+        "Icon": "NormalRod"
       }
     ],
     "MapUnlock": "HasPeakMap"
@@ -193,6 +202,15 @@
         "Y": 4.55861568,
         "Ability": 0,
         "GetBool": "pdb|hasSilkBomb"
+      },
+      {
+        "Type": "Container",
+        "X": -1010.4801,
+        "Y": 4.34046364,
+        "Ability": 0,
+        "GetBool": "Fish_Slab",
+        "Extra": "qst|Bay Linecaster|2",
+        "Icon": "NormalRod"
       }
     ],
     "MapUnlock": "HasSlabMap"
@@ -248,6 +266,15 @@
         "Ability": 0,
         "GetBool": "Reserve Bind",
         "Extra": "qst|Song Knight|0"
+      },
+      {
+        "Type": "Container",
+        "X": -1000.63892,
+        "Y": 9.481102,
+        "Ability": 0,
+        "GetBool": "Fish_Hang",
+        "Extra": "qst|Bay Linecaster|2",
+        "Icon": "NormalRod"
       }
     ],
     "MapUnlock": "HasHangMap"
@@ -302,6 +329,15 @@
         "Y": 10.6330185,
         "Ability": 0,
         "GetBool": "Lightning Rod"
+      },
+      {
+        "Type": "Container",
+        "X": -995.7004,
+        "Y": 9.887184,
+        "Ability": 0,
+        "GetBool": "Fish_Arborium",
+        "Extra": "qst|Bay Linecaster|2",
+        "Icon": "NormalRod"
       }
     ],
     "MapUnlock": "HasArboriumMap"
@@ -563,6 +599,15 @@
         "Ability": 0,
         "GetBool": "WebShot Weaver|WebShot Forge|WebShot Architect",
         "Extra": "inv|Broken SilkShot|1"
+      },
+      {
+        "Type": "Container",
+        "X": -997.58,
+        "Y": -0.63080883,
+        "Ability": 0,
+        "GetBool": "Fish_Under",
+        "Extra": "qst|Bay Linecaster|2",
+        "Icon": "LavaRod"
       }
     ],
     "MapUnlock": "HasCitadelUnderstoreMap"
@@ -653,6 +698,15 @@
         "Y": -2.401474,
         "Ability": 0,
         "GetBool": "pdb|hasThreadSphere"
+      },
+      {
+        "Type": "Container",
+        "X": -982.7999,
+        "Y": -5.175995,
+        "Ability": 0,
+        "GetBool": "Fish_Greymoor",
+        "Extra": "qst|Bay Linecaster|2",
+        "Icon": "NormalRod"
       }
     ],
     "MapUnlock": "HasGreymoorMap"
@@ -722,6 +776,24 @@
         "Ability": 0,
         "GetBool": "Shakra Ring",
         "Extra": "qst|Shakra Final Quest|0"
+      },
+      {
+        "Type": "Container",
+        "X": -987.7684,
+        "Y": 0.0291156769,
+        "Ability": 0,
+        "GetBool": "Fish_Shadow",
+        "Extra": "qst|Bay Linecaster|2",
+        "Icon": "NormalRod"
+      },
+      {
+        "Type": "Container",
+        "X": -981.1794,
+        "Y": 2.91171551,
+        "Ability": 0,
+        "GetBool": "Fish_Shadow_Maggot",
+        "Extra": "qst|Bay Linecaster|2",
+        "Icon": "NormalRod"
       }
     ],
     "MapUnlock": "HasSwampMap"
@@ -784,6 +856,24 @@
         "Ability": 0,
         "GetBool": "Seafarer",
         "Extra": "pdb|bayIntroSequenceCompleted|false"
+      },
+      {
+        "Type": "Container",
+        "X": -986.5098,
+        "Y": 7.232889,
+        "Ability": 0,
+        "GetBool": "Fish_Aqueduct",
+        "Extra": "qst|Bay Linecaster|2",
+        "Icon": "NormalRod"
+      },
+      {
+        "Type": "Container",
+        "X": -975.4125,
+        "Y": 7.33563042,
+        "Ability": 0,
+        "GetBool": "Fish_Fleas",
+        "Extra": "qst|Bay Linecaster|2",
+        "Icon": "NormalRod"
       }
     ],
     "MapUnlock": "HasAqueductMap"
@@ -880,6 +970,24 @@
         "Y": -8.7829,
         "Ability": 7,
         "GetBool": "qr|Sprintmaster Race"
+      },
+      {
+        "Type": "Container",
+        "X": -976.689941,
+        "Y": -8.383659,
+        "Ability": 0,
+        "GetBool": "Fish_Speed",
+        "Extra": "qst|Bay Linecaster|2",
+        "Icon": "NormalRod"
+      },
+      {
+        "Type": "Container",
+        "X": -983.9019,
+        "Y": -12.8032379,
+        "Ability": 0,
+        "GetBool": "Fish_Wilds",
+        "Extra": "qst|Bay Linecaster|2",
+        "Icon": "LavaRod"
       }
     ],
     "MapUnlock": "HasWildsMap"
@@ -1013,6 +1121,15 @@
         "Ability": 0,
         "GetBool": "WebShot Weaver|WebShot Forge|WebShot Architect",
         "Extra": "inv|Broken SilkShot|1"
+      },
+      {
+        "Type": "Container",
+        "X": -992.2177,
+        "Y": -13.8276529,
+        "Ability": 0,
+        "GetBool": "Fish_Docks",
+        "Extra": "qst|Bay Linecaster|2",
+        "Icon": "LavaRod"
       }
     ],
     "MapUnlock": "HasDocksMap"
@@ -1104,6 +1221,15 @@
         "Y": -9.200453,
         "Ability": 0,
         "GetBool": "pdb|rockRollerDefeated_bone07"
+      },
+      {
+        "Type": "Container",
+        "X": -1005.56213,
+        "Y": -11.3218441,
+        "Ability": 0,
+        "GetBool": "Fish_Boneforest",
+        "Extra": "qst|Bay Linecaster|2",
+        "Icon": "LavaRod"
       }
     ],
     "MapUnlock": "HasBoneforestMap"
@@ -1193,6 +1319,15 @@
         "Y": -5.52211046,
         "Ability": 0,
         "GetBool": "FlowerHeart"
+      },
+      {
+        "Type": "Container",
+        "X": -1004.12085,
+        "Y": -6.44831944,
+        "Ability": 0,
+        "GetBool": "Fish_Shellwood",
+        "Extra": "qst|Bay Linecaster|2",
+        "Icon": "NormalRod"
       }
     ],
     "MapUnlock": "HasShellwoodMap"
@@ -1431,6 +1566,15 @@
         "Ability": 0,
         "GetBool": "inv|Snare Soul Churchkeeper",
         "Extra": "qst|Soul Snare|1"
+      },
+      {
+        "Type": "Container",
+        "X": -1017.52527,
+        "Y": -11.3504066,
+        "Ability": 0,
+        "GetBool": "Fish_Moss",
+        "Extra": "qst|Bay Linecaster|2",
+        "Icon": "NormalRod"
       }
     ],
     "MapUnlock": "HasMossGrottoMap"
@@ -1563,6 +1707,15 @@
         "Y": -13.85895,
         "Ability": 0,
         "GetBool": "CrestUpgrade"
+      },
+      {
+        "Type": "Container",
+        "X": -1012.00397,
+        "Y": -14.1148834,
+        "Ability": 0,
+        "GetBool": "Fish_Weavehome",
+        "Extra": "qst|Bay Linecaster|2",
+        "Icon": "NormalRod"
       }
     ],
     "MapUnlock": "HasWeavehomeMap"
@@ -1727,6 +1880,15 @@
         "Ability": 3,
         "GetBool": "Wisp Lantern",
         "Extra": "pdb|HasGreymoorMap"
+      },
+      {
+        "Type": "Container",
+        "X": -998.666748,
+        "Y": -2.93702221,
+        "Ability": 0,
+        "GetBool": "Fish_Wisp",
+        "Extra": "qst|Bay Linecaster|2",
+        "Icon": "NormalRod"
       }
     ],
     "MapUnlock": "visitedWisp"
@@ -1835,6 +1997,15 @@
         "Ability": 0,
         "GetBool": "pdb|bayTownGreeter_gaveFlag",
         "Extra": "bayPeace"
+      },
+      {
+        "Type": "Container",
+        "X": -975.033,
+        "Y": 0.6131048,
+        "Ability": 0,
+        "GetBool": "Fish_BayTown",
+        "Extra": "tool|Linecaster",
+        "Icon": "NormalRod"
       }
     ],
     "MapUnlock": "HasBayTownMap"
@@ -1966,6 +2137,26 @@
         "GetBool": "pdb|tavernLookout_airshipConvo",
         "Extra": "airshipFallDown",
         "Zone": "Bay_Island_Tavern"
+      },
+      {
+        "Type": "Container",
+        "X": -966.5436,
+        "Y": 0.6245451,
+        "Ability": 0,
+        "GetBool": "Fish_Tavern",
+        "Extra": "tool|Linecaster",
+        "Zone": "Bay_Island_Tavern",
+        "Icon": "NormalRod"
+      },
+      {
+        "Type": "Container",
+        "X": -967.4636,
+        "Y": 1.27715206,
+        "Ability": 0,
+        "GetBool": "Fish_Test",
+        "Extra": "tool|Linecaster",
+        "Zone": "Bay_Island_Test",
+        "Icon": "NormalRod"
       }
     ],
     "MapUnlock": "HasBaySeaMap"
@@ -1987,6 +2178,16 @@
         "Ability": 0,
         "GetBool": "Bay_Island_Lab",
         "Zone": "Bay_Island"
+      },
+      {
+        "Type": "Container",
+        "X": -968.1912,
+        "Y": 0.625466347,
+        "Ability": 0,
+        "GetBool": "Fish_Island",
+        "Extra": "qst|Bay Linecaster|2",
+        "Zone": "Bay_Island",
+        "Icon": "NormalRod"
       }
     ],
     "MapUnlock": "HasBlueIslandMap"
@@ -2013,13 +2214,23 @@
       },
       {
         "Type": "Container",
-        "X": -963.985046,
+        "X": -964.085,
         "Y": -5.50108671,
         "Ability": 0,
-        "GetBool": "Fish_Kelp_Bottom",
+        "GetBool": "Fish_Kelp_Bottom_Plasmified",
         "Extra": "tool|Linecaster",
         "Zone": "Kelp_Forest",
         "Icon": "PlasmifiedRod"
+      },
+      {
+        "Type": "Container",
+        "X": -963.685059,
+        "Y": -5.50108671,
+        "Ability": 0,
+        "GetBool": "Fish_Kelp_Bottom_Normal",
+        "Extra": "tool|Linecaster",
+        "Zone": "Kelp_Forest",
+        "Icon": "NormalRod"
       },
       {
         "Type": "Magnet",
@@ -2028,6 +2239,16 @@
         "Ability": 0,
         "GetBool": "Bay_Cave_11|Pickup",
         "Zone": "Kelp_Forest"
+      },
+      {
+        "Type": "Container",
+        "X": -968.7436,
+        "Y": 0.682222366,
+        "Ability": 0,
+        "GetBool": "Fish_Kelp_Plasmified",
+        "Extra": "qst|Bay Linecaster|2",
+        "Zone": "Kelp_Forest",
+        "Icon": "PlasmifiedRod"
       }
     ],
     "MapUnlock": "HasBayKelpForestMap"

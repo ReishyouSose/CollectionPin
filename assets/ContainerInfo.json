@@ -651,22 +651,163 @@
     "Pins": [
       {
         "Type": "Fish",
-        "Icon": 0,
+        "Icon": 1,
         "Act3": false,
-        "GetBool": "Reelbug Sea Crab",
+        "GetBool": "Reelbug Sea Slug",
+        "Extra": null
+      },
+      {
+        "Type": "Fish",
+        "Icon": 2,
+        "Act3": false,
+        "GetBool": "Reelbug Prawn Baby",
         "Extra": null
       }
     ]
   },
   {
-    "Name": "Fish_Kelp_Bottom",
+    "Name": "Fish_Clam",
     "Hide": false,
     "Right": true,
     "Pins": [
       {
-        "Type": "BlueTool",
+        "Type": "Fish",
+        "Icon": 4,
         "Act3": false,
-        "GetBool": "Deep Pearl",
+        "GetBool": "Reelbug Sea Crab",
+        "Extra": null
+      },
+      {
+        "Type": "Fish",
+        "Icon": 5,
+        "Act3": false,
+        "GetBool": "Reelbug Urchin",
+        "Extra": null
+      },
+      {
+        "Type": "Fish",
+        "Icon": 10,
+        "Act3": false,
+        "GetBool": "Reelbug Red Crab",
+        "Extra": null
+      }
+    ]
+  },
+  {
+    "Name": "Fish_Test",
+    "Hide": false,
+    "Right": true,
+    "Pins": [
+      {
+        "Type": "Fish",
+        "Icon": 7,
+        "Act3": false,
+        "GetBool": "Reelbug Hermit Basic",
+        "Extra": null
+      },
+      {
+        "Type": "Fish",
+        "Icon": 8,
+        "Act3": false,
+        "GetBool": "Reelbug Hermit Pod",
+        "Extra": null
+      },
+      {
+        "Type": "Fish",
+        "Icon": 9,
+        "Act3": false,
+        "GetBool": "Reelbug Hermit Point",
+        "Extra": null
+      }
+    ]
+  },
+  {
+    "Name": "Fish_Tavern",
+    "Hide": false,
+    "Right": true,
+    "Pins": [
+      {
+        "Type": "Fish",
+        "Icon": 0,
+        "Act3": false,
+        "GetBool": "Reelbug Spindle",
+        "Extra": null
+      }
+    ]
+  },
+  {
+    "Name": "Fish_Mansion",
+    "Hide": false,
+    "Right": true,
+    "Pins": [
+      {
+        "Type": "Fish",
+        "Icon": 3,
+        "Act3": false,
+        "GetBool": "Reelbug Flit",
+        "Extra": null
+      },
+      {
+        "Type": "Fish",
+        "Icon": 6,
+        "Act3": false,
+        "GetBool": "Reelbug Cucumber",
+        "Extra": null
+      }
+    ]
+  },
+  {
+    "Name": "Fish_Island",
+    "Hide": false,
+    "Right": false,
+    "Pins": [
+      {
+        "Type": "Fish",
+        "Icon": 11,
+        "Act3": false,
+        "GetBool": "Reelbug Blue Prawn",
+        "Extra": null
+      },
+      {
+        "Type": "Fish",
+        "Icon": 12,
+        "Act3": false,
+        "GetBool": "Reelbug Blue Tock",
+        "Extra": null
+      },
+      {
+        "Type": "Fish",
+        "Icon": 13,
+        "Act3": false,
+        "GetBool": "Reelbug Deep Jelly",
+        "Extra": null
+      }
+    ]
+  },
+  {
+    "Name": "Fish_Kelp_Normal",
+    "Hide": false,
+    "Right": false,
+    "Pins": [
+      {
+        "Type": "Fish",
+        "Icon": 14,
+        "Act3": false,
+        "GetBool": "Reelbug Seahorse",
+        "Extra": null
+      },
+      {
+        "Type": "Fish",
+        "Icon": 15,
+        "Act3": false,
+        "GetBool": "Reelbug Worm",
+        "Extra": null
+      },
+      {
+        "Type": "Fish",
+        "Icon": 16,
+        "Act3": false,
+        "GetBool": "Reelbug Kelp Jelly",
         "Extra": null
       }
     ]
@@ -680,6 +821,446 @@
         "Type": "Cylinder",
         "Act3": false,
         "GetBool": "Psalm Cylinder Bay Kelp Caves",
+        "Extra": null
+      },
+      {
+        "Type": "Fish",
+        "Icon": 17,
+        "Act3": false,
+        "GetBool": "Reelbug Jelly",
+        "Extra": null
+      }
+    ]
+  },
+  {
+    "Name": "Fish_Kelp_Plasmified",
+    "Hide": false,
+    "Right": false,
+    "Pins": [
+      {
+        "Type": "Fish",
+        "Icon": 18,
+        "Act3": false,
+        "GetBool": "Reelbug Blue Jelly",
+        "Extra": null
+      },
+      {
+        "Type": "Fish",
+        "Icon": 19,
+        "Act3": false,
+        "GetBool": "Reelbug Deep Worm",
+        "Extra": null
+      }
+    ]
+  },
+  {
+    "Name": "Fish_Kelp_Bottom_Normal",
+    "Hide": false,
+    "Right": true,
+    "Pins": [
+      {
+        "Type": "Fish",
+        "Icon": 20,
+        "Act3": false,
+        "GetBool": "Reelbug Grand Jelly",
+        "Extra": null
+      },
+      {
+        "Type": "Fish",
+        "Icon": 21,
+        "Act3": false,
+        "GetBool": "Reelbug Deep Fly",
+        "Extra": null
+      }
+    ]
+  },
+  {
+    "Name": "Fish_Kelp_Bottom_Plasmified",
+    "Hide": false,
+    "Right": true,
+    "Pins": [
+      {
+        "Type": "BlueTool",
+        "Act3": false,
+        "GetBool": "Deep Pearl",
+        "Extra": null
+      }
+    ]
+  },
+  {
+    "Name": "Fish_Moss",
+    "Hide": false,
+    "Right": false,
+    "Pins": [
+      {
+        "Type": "Fish",
+        "Icon": 22,
+        "Act3": false,
+        "GetBool": "Reelbug Moss",
+        "Extra": null
+      },
+      {
+        "Type": "Fish",
+        "Icon": 23,
+        "Act3": false,
+        "GetBool": "Reelbug Dragonfly",
+        "Extra": null
+      }
+    ]
+  },
+  {
+    "Name": "Fish_Boneforest",
+    "Hide": false,
+    "Right": false,
+    "Pins": [
+      {
+        "Type": "Fish",
+        "Icon": 24,
+        "Act3": false,
+        "GetBool": "Reelbug Bone Worm Tiny",
+        "Extra": null
+      },
+      {
+        "Type": "Fish",
+        "Icon": 25,
+        "Act3": false,
+        "GetBool": "Reelbug Bone Basic",
+        "Extra": null
+      },
+      {
+        "Type": "Fish",
+        "Icon": 26,
+        "Act3": false,
+        "GetBool": "Reelbug Bone Worm",
+        "Extra": null
+      },
+      {
+        "Type": "Fish",
+        "Icon": 27,
+        "Act3": false,
+        "GetBool": "Reelbug Rock",
+        "Extra": null
+      }
+    ]
+  },
+  {
+    "Name": "Fish_Docks",
+    "Hide": false,
+    "Right": false,
+    "Pins": [
+      {
+        "Type": "Fish",
+        "Icon": 28,
+        "Act3": false,
+        "GetBool": "Reelbug Rock Glow",
+        "Extra": null
+      },
+      {
+        "Type": "Fish",
+        "Icon": 29,
+        "Act3": false,
+        "GetBool": "Reelbug Tar Slug",
+        "Extra": null
+      }
+    ]
+  },
+  {
+    "Name": "Fish_Wilds",
+    "Hide": false,
+    "Right": false,
+    "Pins": [
+      {
+        "Type": "Fish",
+        "Icon": 30,
+        "Act3": false,
+        "GetBool": "Reelbug Bone Urchin",
+        "Extra": null
+      }
+    ]
+  },
+  {
+    "Name": "Fish_Greymoor",
+    "Hide": false,
+    "Right": false,
+    "Pins": [
+      {
+        "Type": "Fish",
+        "Icon": 34,
+        "Act3": false,
+        "GetBool": "Reelbug Chunky",
+        "Extra": null
+      },
+      {
+        "Type": "Fish",
+        "Icon": 32,
+        "Act3": false,
+        "GetBool": "Reelbug Redleaf",
+        "Extra": null
+      },
+      {
+        "Type": "Fish",
+        "Icon": 33,
+        "Act3": false,
+        "GetBool": "Reelbug Greyrag",
+        "Extra": null
+      }
+    ]
+  },
+  {
+    "Name": "Fish_Wisp",
+    "Hide": false,
+    "Right": false,
+    "Pins": [
+      {
+        "Type": "Fish",
+        "Icon": 35,
+        "Act3": false,
+        "GetBool": "Reelbug Wispcroak",
+        "Extra": null
+      }
+    ]
+  },
+  {
+    "Name": "Fish_Shellwood",
+    "Hide": false,
+    "Right": false,
+    "Pins": [
+      {
+        "Type": "Fish",
+        "Icon": 36,
+        "Act3": false,
+        "GetBool": "Reelbug Pondskater",
+        "Extra": null
+      },
+      {
+        "Type": "Fish",
+        "Icon": 37,
+        "Act3": false,
+        "GetBool": "Reelbug Stick Insect",
+        "Extra": null
+      },
+      {
+        "Type": "Fish",
+        "Icon": 38,
+        "Act3": false,
+        "GetBool": "Reelbug Kite",
+        "Extra": null
+      }
+    ]
+  },
+  {
+    "Name": "Fish_Weavehome",
+    "Hide": false,
+    "Right": false,
+    "Pins": [
+      {
+        "Type": "Fish",
+        "Icon": 39,
+        "Act3": false,
+        "GetBool": "Reelbug Servitor",
+        "Extra": null
+      }
+    ]
+  },
+  {
+    "Name": "Fish_Hang",
+    "Hide": false,
+    "Right": false,
+    "Pins": [
+      {
+        "Type": "Fish",
+        "Icon": 40,
+        "Act3": false,
+        "GetBool": "Reelbug Gold Spindle",
+        "Extra": null
+      },
+      {
+        "Type": "Fish",
+        "Icon": 41,
+        "Act3": false,
+        "GetBool": "Reelbug Angel",
+        "Extra": null
+      }
+    ]
+  },
+  {
+    "Name": "Fish_Under",
+    "Hide": false,
+    "Right": false,
+    "Pins": [
+      {
+        "Type": "Fish",
+        "Icon": 42,
+        "Act3": false,
+        "GetBool": "Reelbug Cauldron Bug",
+        "Extra": null
+      },
+      {
+        "Type": "Fish",
+        "Icon": 43,
+        "Act3": false,
+        "GetBool": "Reelbug Shardswimmer",
+        "Extra": null
+      }
+    ]
+  },
+  {
+    "Name": "Fish_Slab",
+    "Hide": false,
+    "Right": false,
+    "Pins": [
+      {
+        "Type": "Fish",
+        "Icon": 44,
+        "Act3": false,
+        "GetBool": "Reelbug Coralnut",
+        "Extra": null
+      },
+      {
+        "Type": "Fish",
+        "Icon": 48,
+        "Act3": false,
+        "GetBool": "Reelbug Scuttler",
+        "Extra": null
+      }
+    ]
+  },
+  {
+    "Name": "Fish_Peak",
+    "Hide": false,
+    "Right": false,
+    "Pins": [
+      {
+        "Type": "Fish",
+        "Icon": 45,
+        "Act3": false,
+        "GetBool": "Reelbug Iceshard",
+        "Extra": null
+      },
+      {
+        "Type": "Fish",
+        "Icon": 46,
+        "Act3": false,
+        "GetBool": "Reelbug Iceflake",
+        "Extra": null
+      },
+      {
+        "Type": "Fish",
+        "Icon": 47,
+        "Act3": false,
+        "GetBool": "Reelbug Grand Iceflake",
+        "Extra": null
+      }
+    ]
+  },
+  {
+    "Name": "Fish_Shadow",
+    "Hide": false,
+    "Right": false,
+    "Pins": [
+      {
+        "Type": "Fish",
+        "Icon": 49,
+        "Act3": false,
+        "GetBool": "Reelbug Mucklip",
+        "Extra": null
+      },
+      {
+        "Type": "Fish",
+        "Icon": 50,
+        "Act3": false,
+        "GetBool": "Reelbug Mosquito Larva",
+        "Extra": null
+      },
+      {
+        "Type": "Fish",
+        "Icon": 51,
+        "Act3": false,
+        "GetBool": "Reelbug Swamp Worm",
+        "Extra": null
+      },
+      {
+        "Type": "Fish",
+        "Icon": 53,
+        "Act3": false,
+        "GetBool": "Reelbug Goldsack",
+        "Extra": null
+      }
+    ]
+  },
+  {
+    "Name": "Fish_Shadow_Maggot",
+    "Hide": false,
+    "Right": false,
+    "Pins": [
+      {
+        "Type": "Fish",
+        "Icon": 52,
+        "Act3": false,
+        "GetBool": "Reelbug Muckbaby",
+        "Extra": null
+      }
+    ]
+  },
+  {
+    "Name": "Fish_Aqueduct",
+    "Hide": false,
+    "Right": false,
+    "Pins": [
+      {
+        "Type": "Fish",
+        "Icon": 54,
+        "Act3": false,
+        "GetBool": "Reelbug Mosquito Spit Larva",
+        "Extra": null
+      },
+      {
+        "Type": "Fish",
+        "Icon": 55,
+        "Act3": false,
+        "GetBool": "Reelbug Gourd",
+        "Extra": null
+      }
+    ]
+  },
+  {
+    "Name": "Fish_Flea",
+    "Hide": false,
+    "Right": false,
+    "Pins": [
+      {
+        "Type": "Fish",
+        "Icon": 56,
+        "Act3": false,
+        "GetBool": "Reelbug Redwing",
+        "Extra": null
+      },
+      {
+        "Type": "Fish",
+        "Icon": 57,
+        "Act3": false,
+        "GetBool": "Reelbug White Flit",
+        "Extra": null
+      },
+      {
+        "Type": "Fish",
+        "Icon": 58,
+        "Act3": false,
+        "GetBool": "Reelbug Long Kite",
+        "Extra": null
+      }
+    ]
+  },
+  {
+    "Name": "Fish_Arborium",
+    "Hide": false,
+    "Right": false,
+    "Pins": [
+      {
+        "Type": "Fish",
+        "Icon": 59,
+        "Act3": false,
+        "GetBool": "Reelbug Cloverleaf",
         "Extra": null
       }
     ]
